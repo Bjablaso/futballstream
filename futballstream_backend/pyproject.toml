@@ -1,0 +1,19 @@
+[project]
+name = "futballstream-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "services/main-service",
+    "services/schedule-service",
+    "services/event-service",
+    "packages/contracts",
+    "packages/common",
+]
+
+[dependency-groups]
+dev = [
+    "grpcio-tools>=1.86.1",
+]

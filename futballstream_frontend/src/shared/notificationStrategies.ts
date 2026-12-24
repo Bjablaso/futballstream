@@ -1,0 +1,204 @@
+import type {
+    NotificationStrategy,
+    StoreAction
+} from "../shared/types";
+
+/**
+ * ============================================================
+ * NOTIFICATION STRATEGIES
+ * ============================================================
+ *
+ * Responsible for determining which subscriber groups
+ * should receive notifications following a state update.
+ *
+ * Each strategy follows the same function signature but
+ * implements different notification rules.
+ *
+ * Strategies return subscriber group names.
+ *
+ * They do not directly modify application state,
+ * manipulate the DOM or execute subscriber callbacks.
+ *
+ * Strategies may inspect:
+ *
+ * - Incoming action type.
+ * - Match event type.
+ * - Selected league ID.
+ * - Selected fixture ID.
+ * - Current application state.
+ */
+
+
+/**
+ * Notify all relevant components during initialization.
+ */
+const initialLoadStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Return all subscriber groups.
+
+    return [];
+};
+
+
+/**
+ * Handle league selection and available match updates.
+ */
+const leagueSelectionStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify subscribers dependent on the selected league.
+
+    return [];
+};
+
+
+/**
+ * Handle selection of a new match.
+ */
+const matchSelectionStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify all components dependent on the selected match.
+
+    return [];
+};
+
+
+/**
+ * Handle incoming match score updates.
+ */
+const scoreUpdateStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Verify which fixture received the update.
+
+    // Identify scoreboard, clock and match list dependencies.
+
+    return [];
+};
+
+
+/**
+ * Handle incoming match clock and status updates.
+ */
+const matchStatusStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify components displaying match time and status.
+
+    return [];
+};
+
+
+/**
+ * Handle incoming lineup information.
+ */
+const lineupStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Verify the fixture ID.
+
+    // Identify lineup-dependent subscribers.
+
+    return [];
+};
+
+
+/**
+ * Handle incoming league standings.
+ */
+const leagueTableStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify league table subscribers.
+
+    return [];
+};
+
+
+/**
+ * Handle individual football events.
+ */
+const matchEventStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Determine the incoming event type.
+
+    // Goal.
+
+    // Yellow card.
+
+    // Red card.
+
+    // Substitution.
+
+    // VAR.
+
+    // Identify subscribers whose underlying data changed.
+
+    return [];
+};
+
+
+/**
+ * Handle incoming event alerts.
+ */
+const alertStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify alert subscribers.
+
+    return [];
+};
+
+
+/**
+ * Handle delayed live information.
+ */
+const delayedStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+
+    // Identify components displaying connection or delay status.
+
+    return [];
+};
+
+
+/**
+ * Select the appropriate notification strategy
+ * based on the incoming action.
+ */
+
+export function selectNotificationStrategy(
+    action: StoreAction
+): NotificationStrategy {
+
+    // Inspect the action type.
+
+    // Select and return the corresponding strategy function.
+
+    // Do not execute the strategy here.
+
+    return () => [];
+}

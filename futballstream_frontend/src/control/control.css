@@ -1,0 +1,749 @@
+/*
+ * Control panel styles.
+ * Sized for a narrow OBS dock, so controls stack vertically and stay
+ * readable at small widths.
+ */
+
+
+/* ---------- Home team ---------- */
+:root{
+    --accent: rgb(180, 239, 33);
+    --panel-bg: rgba(10, 12, 15, 0.92);
+    --text: #EEF1F4;
+    --text-light-gray: #bbbbbf;
+    --text-black: #000000;
+    --text-lime-green:  rgb(198 242 78);
+    --divider: #2C323B;
+    --button-bg: #262C35;
+    --button-button-bg: #535f73;
+    --home-color: #D7263D;   /* set per match */
+    --away-color: #1E4FD6;
+    --win-color: #b4ef21;
+    --loss-color: #FF6B6B;
+    --draw-color: #575759;
+    --bluish-black: #8f96ae;
+
+}
+
+.some_control_one,
+.some_control_two{
+    display: flex;
+    width: 100%;
+   height: 100%;
+    align-items: center;
+    /*justify-content: end;*/
+}
+.some_control_one{
+    justify-content: start;
+}
+.some_control_two{
+    justify-content: end;
+}
+/* ---------- Teams: the two 1fr columns are always equal ---------- */
+.HomeTeam,
+.AwayTeam {
+    display: flex;
+    align-items: stretch;
+}
+.HomeTeamColor,
+.AwayTeamColor {
+    flex: 0 0 20px;                           /* fixed edge bar */
+}
+.HomeTeamColor { background: var(--home-color); }
+.AwayTeamColor { background: var(--away-color); }
+
+.HomeTeamName,
+.AwayTeamName {
+    flex: 1;                                  /* fill the team's column */
+    display: flex;
+    align-items: center;
+    justify-content: center;                  /* short codes sit centered */
+    padding: 8px 20px;
+}
+
+/* ---------- Score / clock / toggle: size to content ---------- */
+.Score {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    background: var(--text);
+    color: #0F1216;
+    margin-left: 5px;
+    margin-right: 5px;
+    position: relative;
+    left: 5%;
+}
+
+.Clock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 24px;
+    border-left: 1px solid var(--divider);
+    color: var(--accent);
+}
+.ClockDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: relative;
+    left: 10%;
+}
+.ClockTime{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    border: #1E4FD6 1px solid;
+    position: relative;
+    left: 10%;
+}
+.FormToggle {
+    width: 64px;
+    border: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--button-bg);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--font-size-fuball-stream-md);
+    cursor: pointer;
+}
+
+.FormToggle svg {
+    width: 1em;
+    height: 1em;
+    stroke-width: 2;
+}
+
+/* ---------- League Header ---------- */
+.leagueheader {
+    display: flex;
+    width: fit-content;
+    border-radius: 20px;
+    background-color: var(--accent);
+    padding: 3px 23px;
+}
+
+/* ---------- Last 5 Match Result  ---------- */
+
+.containerfivematchresult{
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    padding: 6px;
+    border-radius: 10px;
+}
+
+
+.team-result{
+    display: inline-flex;
+    flex-direction: row;
+    gap: 6px;
+    padding: 3px;
+    align-items: center;
+
+}
+.match-resultli{
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+
+    margin: 0;
+    gap: 8px;
+    padding: 0 3px 0 3px ;
+    align-items: center;
+
+}
+
+.resultli{
+    display: flex;
+    border-radius: 7px;
+
+    padding: 1px 5px 1px 5px ;
+}
+
+/* Background Colors */
+
+.bg-lime-green {
+    background-color: var(--accent);
+}
+
+.bg-black {
+    background-color: var(--panel-bg);
+}
+
+.bg-button {
+    background-color: var(--button-bg);
+}
+
+
+/* Font Colors */
+
+.font-text-white {
+    color: var(--text);
+}
+.font-text-black {
+    color: var(--text-black);
+}
+.font-text-lightgray {
+    color: var(--text-light-gray);
+}
+.font-text-blueish-black{
+    color: var(--bluish-black);
+}
+
+/* Border Colors */
+
+.border-divider {
+    border-color: var(--divider);
+}
+
+.bg-bluish-black{
+    background-color: var(--button-bg);
+}
+
+.bg-button-streamer-control{
+    border-color: var(--button-button-bg);
+}
+/* Match Result Background Colors */
+.font-text-lime-green{
+    color: var(--text-lime-green);
+}
+.bg-win {
+    background-color: var(--win-color);
+}
+
+.bg-loss {
+    background-color: var(--loss-color);
+}
+.bg-draw{
+    background-color: var(--draw-color);
+}
+.bg-panel-black{
+    background-color: var(--panel-bg);
+}
+.containerScoreBoard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.hidden-content{
+    display: none !important;
+}
+
+/*---------------------------------- Match LineUp -------------------------- */
+
+.line-up-text{
+    rotate: -90deg;
+    letter-spacing: 3px;
+    position: relative;
+    left: -12px;
+    cursor: pointer;
+
+
+}
+.click-motion{
+    animation: fade-in 400ms ease-in-out ;
+}
+@keyframes fade-in {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 0.7;
+    }
+}
+
+.line-up-box{
+    display: flex;
+    max-width: 12%;
+    min-height: 12%;
+    border-radius: 0 12px 12px 0;
+    align-items: center;
+
+}
+.line-up{
+    display: grid;
+    border-radius: 12px;
+    border: 1px solid red;
+    width: 100%;
+    min-height: 70%;
+    grid-template-rows: 8% 11% 73% 8%;
+    padding: 3px;
+}
+.line-up-header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    max-width: 100%;
+    padding: 6px;
+
+}
+
+.line-up-team-box{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 2px;
+}
+.line-up-team{
+    display: flex;
+    width: 30%;
+    height: 80%;
+    align-items: center;
+    justify-content: center;
+}
+.line-up-team-box-one-border{
+    border-radius:12px 0 0 12px;
+}
+.line-up-team-box-two-border{
+    border-radius: 0 12px  12px 0;
+}
+.line-up-main{
+    border: 1px solid red;
+    border-radius: 12px 12px 12px 12px;
+
+}
+.line-up-bottom{
+    padding: 6px;
+}
+
+.hide-line-up{
+    display: none;
+}
+
+.league-table-box{
+    display: flex;
+    max-width: 12%;
+    min-height: 12%;
+    border-radius: 12px 0 0 12px;
+    align-items: center;
+
+
+}
+.league-table-table{
+    display: grid;
+    border-radius: 12px;
+    width: 100%;
+    min-height: 70%;
+    grid-template-rows: 10% 86% 4%;
+    padding: 3px;
+}
+.league-table-header{
+    display: flex;
+
+    justify-content: start;
+    align-items: center;
+}
+.league-table-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 40px;
+    border: 1px solid red;
+}
+
+.league-table-row {
+    display: grid;
+    grid-template-columns: 10% 60% 10% 10% 10%;
+    align-items: center;
+    border-bottom: 1px solid var(--divider);
+}
+
+.title-icon{
+    display: flex;
+    justify-content: center;
+    padding: 3px;
+
+    border-radius: 32px;
+    font-weight: bold;
+
+}
+
+.league-table-hidden{
+    display: none;
+}
+
+.league-table-text{
+    rotate: 90deg;
+    letter-spacing: 3px;
+    position: relative;
+    right: 6px;
+    cursor: pointer;
+
+}
+
+.option{
+    display: flex;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: var(--text-black);
+    padding: 3px;
+}
+.extra-space-left{
+    padding-left: 3px;
+}
+.extra-space-right{
+    padding-right: 14px;
+}
+
+#viewer-view{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-button,
+.widget-button{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 24px;
+    align-items: center;
+}
+
+.right-view-buttton{
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+}
+
+.hoverable:hover{
+     opacity: 0.8;
+ }
+
+/*---------------- Stream Widget Control --------------------- */
+.widget-control-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    top: 13%;
+    right: 2%;
+    padding: 15px 15px 24px 15px;
+    border-radius: 12px;
+    min-width: 20%;
+    z-index: 1;
+}
+
+/*.widget-control-footer,*/
+.widget-control-teams,
+.widget-control,
+.widget-control-header {
+    flex: 0 0 auto;
+}
+
+.widget-control,
+.widget-control-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 12px;
+    padding: 10px;
+}
+.widget-control-item{
+   display: grid;
+   grid-auto-columns: 1fr auto;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+        "title       toggle"
+        "description toggle";
+    width: 100%;
+
+}
+
+.widget-control-item-title {
+    grid-area: title;
+}
+
+.widget-control-item-description {
+    grid-area: description;
+}
+
+.widget-control-item-toggle {
+    grid-area: toggle;
+    display: flex;
+    width: 40px;
+    height: 30px;
+    padding: 5px 15px 5px 15px;
+    /*background: var(--accent);*/
+    align-self: center;
+    border-radius: 24px;
+}
+.widget-control-item-toggle:after {
+    content: '';
+    position: relative;
+    /* Ending position */
+    /*top: -3px;*/
+    /*left: -12px;*/
+
+    top: -3px;
+    left: 17px;
+
+    width: 35px;
+    height: 35px;
+    border-radius: 30px;
+    background-color: var(--text-black);
+
+    transition: left 200ms ease-in-out;
+}
+
+.widget-control-item-toggle.off::after {
+    left: -12px;
+}
+
+.widget-change-match-stream-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    /*border: 1px solid red;*/
+    padding: 15px 10px 15px 10px;
+    background-color: var(--button-button-bg);
+}
+
+/*----------------------------      Stream Selector ---------------------------*/
+.widget-match-selector,
+.widget-league-selector {
+    display: grid;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    z-index: 2;
+    background-color: var(--panel-bg);
+    min-width: 40%;
+    min-height: 50%;
+    border-radius: 12px ;
+    padding: 15px;
+    gap: 2px;
+}
+.widget-league-selector {
+    grid-template-rows: auto auto auto auto auto;
+    gap: 12px;
+    width: min(95%, 1100px);
+    min-height: auto;
+    padding: 24px;
+}
+
+
+.league-selector-item-five,
+.league-selector-item-select,
+.widget-league-selector-item{
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+
+.league-selector-item-select {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+    box-sizing: border-box;
+}
+.league-selector-item-select-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.league-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.league-selector-item-five {
+    display: grid;
+    align-items: center;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-rows: auto auto;
+
+    grid-template-areas:
+        "icon code title arrow"
+        "icon code subtitle arrow";
+
+    column-gap: 16px;
+    row-gap: 2px;
+    border-radius: 12px;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    padding: 16px;
+}
+
+.league-title {
+    grid-area: title;
+    position: static;
+    align-self: end;
+}
+
+.league-subtitle {
+    grid-area: subtitle;
+    position: static;
+    align-self: start;
+}
+.color-box{
+    /*display: flex;*/
+    width: 40px;
+    height: 8px;
+    border-radius: 12px;
+    background-color: red;
+}
+.league-selector-item-five{
+    align-items: center;
+    gap: 16px;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto ;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+     "icon code title arrow"
+    "icon code subtitle arrow";
+    border-radius: 12px;
+    border-color: var(--accent);
+    cursor: pointer;
+    padding: 8px 15px 8px 15px;
+}
+
+.league-icon     { grid-area: icon; }
+.league-code     { grid-area: code; }
+.league-title    {
+    grid-area: title;
+    position: relative;
+    top: 10px;
+}
+.league-subtitle {
+    grid-area: subtitle;
+    position: relative;
+    top: -10px;
+}
+.league-arrow    { grid-area: arrow; }
+
+.trophy{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 32px;
+    padding: 5px;
+}
+
+
+.border{
+    border: 5px solid var(--button-bg);
+}
+/*--------------------------------------------- Matches ------------------------------------------ */
+.widget-match-selector{
+    grid-template-rows: auto 1fr;
+}
+.widget-match-selector-header{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    grid-template-rows: auto auto auto;
+
+    grid-template-areas:
+    "icon instruction "
+    "icon title"
+    "icon description";
+
+    gap: 2px;
+}
+.match-icon{
+    display: flex;
+    grid-area: icon;
+    justify-self: end;
+    align-self: center;
+    padding: 5px 15px 5px 15px;
+    border-radius: 8px ;
+    position: relative;
+    right: 20px;
+    cursor: pointer;
+}
+.match-instruction{
+    grid-area: instruction;
+}
+.match-title{
+    grid-area: title;
+}
+.match-description{
+    grid-area: description;
+}
+
+
+
+.widget-match-selector-body {
+    display: grid;
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 12px;
+    padding: 8px 0 8px 0;
+}
+.match-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 22px;
+    padding: 18px;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.match-home,
+.match-away {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.match-home {
+    justify-self: end;
+}
+
+.match-away {
+    justify-self: start;
+}
+
+.match-team-color {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.match-score {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.match-status {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}

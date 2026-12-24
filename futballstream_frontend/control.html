@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<!--
+  SoccerStream control panel.
+  Loaded in OBS as a Custom Browser Dock (Docks > Custom Browser Docks).
+  Only the streamer sees this page; it never appears on the stream.
+  The streamer picks the match, turns widgets on or off, opens and pins
+  panels, drags widgets into place, and hides the whole overlay from here.
+  Logic lives in src/control/main.ts.
+-->
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="/src/control/control.css">
+</head>
+<body>
+
+<!--<dialog id="setup" class="hidden-content">-->
+<!--    <div class="widget-match-selector border hidden-content" id="set-up-step-two">-->
+<!--        <div class="widget-match-selector-header">-->
+<!--            <div class="match-icon bg-bluish-black font-text-white hoverable" id="back-button"> &lt; </div>-->
+<!--            <span class="match-instruction font-3xs font-text-blueish-black"> STEP 2 OF 2 · CHAMPIONS LEAGUE</span>-->
+<!--            <span class="match-title font-sm font-text-white"> Match of the day</span>-->
+<!--            <span class="match-description font-2xs font-text-lightgray"> Pick the match you want on your stream.</span>-->
+<!--        </div>-->
+<!--        <div class="widget-match-selector-body">-->
+
+<!--            &lt;!&ndash;                <div class="match-row bg-bluish-black hoverable">&ndash;&gt;-->
+
+<!--            &lt;!&ndash;                    <div class="match-home font-text-white">&ndash;&gt;-->
+<!--            &lt;!&ndash;                        <span>Arsenal</span>&ndash;&gt;-->
+<!--            &lt;!&ndash;                        <div class="match-team-color bg-home"></div>&ndash;&gt;-->
+<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--            &lt;!&ndash;                    <div class="match-score font-text-lightgray">&ndash;&gt;-->
+<!--            &lt;!&ndash;                        1-0&ndash;&gt;-->
+<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--            &lt;!&ndash;                    <div class="match-away font-text-white">&ndash;&gt;-->
+<!--            &lt;!&ndash;                        <div class="match-team-color bg-away"></div>&ndash;&gt;-->
+<!--            &lt;!&ndash;                        <span>Chelsea</span>&ndash;&gt;-->
+<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--            &lt;!&ndash;                    <div class="match-status bg-lime-green font-text-black">&ndash;&gt;-->
+<!--            &lt;!&ndash;                        LIVE 63'&ndash;&gt;-->
+<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+
+<!--            &lt;!&ndash;                </div>&ndash;&gt;-->
+
+
+<!--        </div>-->
+
+<!--    </div>-->
+<!--    <div class="widget-league-selector border " id="set-up-step-one">-->
+
+<!--        <div class="widget-league-selector-item font-xs font-text-lightgray">-->
+<!--            Step 1 of 2-->
+<!--        </div>-->
+<!--        <div class="widget-league-selector-item font-sm font-text-white ">-->
+<!--            Pick a league-->
+<!--        </div>-->
+<!--        <div class="widget-league-selector-item font-text-lightgray font-xxs ">-->
+<!--            Choose the competition you are watching along to-->
+<!--        </div>-->
+<!--        <div class="widget-league-selector-item ">-->
+<!--            <div class="league-selector-item-select">-->
+
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="widget-league-selector-item league-selector-item-five bg-bluish-black hoverable">-->
+
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</dialog>-->
+
+<div id="app" >
+    <div class="TopContainer font-xs">
+        <div class="LeftView  font-text-white">
+            <div class="title bg-panel-black ">
+                <div class="title-icon bg-lime-green font-text-black">
+                    <i data-lucide="target"></i>
+                </div>
+
+                <span> Futball-Stream </span>
+            </div>
+            <div class="title-view bg-panel-black  ">
+                <div class="font-text-lightgray">
+                    Preview as
+                </div>
+                <div class="option hoverable" id="streamer-view"> Streamer</div>
+                <div class="extra-space-right extra-space-left hoverable " id="viewer-view"> Viewer</div>
+            </div>
+        </div>
+        <div class="RightView">
+            <div class="widget-button bg-panel-black font-text-white  ">
+                <div class="hoverable right-view-buttton">
+                    <i data-lucide="layout-grid"></i>
+                    <span>Widgets</span>
+                </div>
+
+
+                <div class="widget-control-container font-text-black bg-panel-black hidden-content">
+                    <div class="widget-control-header font-xs font-text-white"> Stream Widgets</div>
+                    <div class="bg-bluish-black widget-control-teams">
+                        <div class=" font-text-lightgray font-2xs">
+                            Match on this Stream
+                        </div>
+                        <div class="font-xs font-text-white">
+                            <span> Team 1</span> VS <span> Team 2</span>
+                        </div>
+                        <div class="font-text-white font-2xs font-text-lightgray"> League name</div>
+
+                        <div class="font-2xs font-text-white hoverable
+                        widget-change-match-stream-button"> Stream Another Match</div>
+                    </div>
+                    <div class="widget-control bg-bluish-black ">
+                        <!-- Live Scoreboard -->
+                        <div class="widget-control-item" id="widget-live-scoreboard">
+                            <div class="widget-control-item-title font-text-white">Live scoreboard</div>
+                            <div class="widget-control-item-description font-text-lightgray font-2xs">Bottom · score, clock, form</div>
+                            <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-live-scoreboard"></div>
+                        </div>
+
+                        <!-- Team Lineup -->
+                        <div class="widget-control-item" id="widget-team-lineup">
+                            <div class="widget-control-item-title font-text-white">Team lineup</div>
+                            <div class="widget-control-item-description font-text-lightgray font-2xs">Left · pops up on hover</div>
+                            <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-team-lineup"></div>
+                        </div>
+
+                        <!-- League Table -->
+                        <div class="widget-control-item" id="widget-league-table">
+                            <div class="widget-control-item-title font-text-white">League table</div>
+                            <div class="widget-control-item-description font-text-lightgray font-2xs">Right · pops up on hover</div>
+                            <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-league-table"></div>
+                        </div>
+
+                        <!--                        &lt;!&ndash; Event Alerts &ndash;&gt;-->
+                        <!--                        <div class="widget-control-item" id="widget-event-alerts">-->
+                        <!--                            <div class="widget-control-item-title font-text-white">Event alerts</div>-->
+                        <!--                            <div class="widget-control-item-description font-text-lightgray font-2xs">Top · goals, cards, subs</div>-->
+                        <!--                            <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-event-alerts"></div>-->
+                        <!--                        </div>-->
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="overlay-button bg-panel-black font-text-white hoverable" id="hide-all">
+                <i data-lucide="eye" id="eye-open" class="hidden-content"></i>
+                <i data-lucide="eye-closed" id="eye-close" ></i>
+                <span>Hide overlay</span>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="MainContainer font-2xs">
+        <div class="MainContainerLeft">
+            <div class="some_control_one hidden-content"  id="line-up">
+                <div class="line-up-box bg-panel-black hoverable">
+                    <span class="font-text-white line-up-text  "> LINEUP</span>
+                </div>
+                <div class="line-up hide-line-up bg-panel-black font-2xs">
+                    <div class="line-up-header ">
+                        <span class="font-text-lightgray "> LINEUP</span>
+                        <span class="font-text-lime-green " style="font-weight: bold"> 4-3-3 </span>
+                    </div>
+                    <div class="line-up-team-box font-text-white">
+                        <div class="line-up-team line-up-team-box-one-border bg-draw"> ARS</div>
+                        <div class="line-up-team line-up-team-box-two-border bg-draw">CHE</div>
+                    </div>
+                    <div class="line-up-main"> Header </div>
+                    <div class="line-up-bottom font-text-lightgray"> team - startingXl </div>
+                </div>
+            </div>
+        </div>
+        <div class="MainContainerMiddle"> </div>
+        <div class="MainContainerRight font-2xs">
+            <div class="some_control_two hidden-content" id="league-table">
+                <div class="league-table-table bg-panel-black league-table-hidden" >
+                    <div class="league-table-header font-text-lightgray ">PREMIER LEAGUE TABLE</div>
+                    <div class="league-table-body font-text-lightgray " >
+
+                        <div class="league-table-row">
+                            <div>#</div>
+                            <div>Team</div>
+                            <div>P</div>
+                            <div>GD</div>
+                            <div>Pts</div>
+                        </div>
+
+                        <!-- First Row -->
+                        <div class="league-table-row font-text-white">
+                            <div>1</div>
+                            <div>Arsenal</div>
+                            <div>6</div>
+                            <div>+11</div>
+                            <div>16</div>
+                        </div>
+                    </div>
+                    <div class="league-table-footer"></div>
+                </div>
+                <div class="league-table-box bg-panel-black hoverable">
+                    <span class="font-text-white league-table-text "> TABLE</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="BottomContainer">
+        <div class="containerScoreBoard hidden-content" id="scoreboard">
+            <div class="leagueheader font-sm"> EPL </div>
+            <div class="containerfivematchresult fistteam bg-black font-text-white hidden-content"
+
+                 id="match-list-result">
+                <!--
+                    Component: Recent Match Results
+
+                    Purpose:
+                    Display the last five match results for each participating team
+                    using a reusable, dynamically generated nested list structure.
+
+                    Architecture:
+                    Implement a component-based rendering approach using vanilla
+                    TypeScript, separating responsibilities across three levels
+                    of rendering functions.
+
+                    The HTML will provide the static parent container, while
+                    TypeScript will dynamically construct, populate, and insert
+                    the component's internal HTML structure.
+
+                    Proposed HTML Structure:
+                    - Static Parent Container (.containerfivematchresult)
+                        - Outer List: Collection of participating teams.
+                            - List Item: Represents an individual team.
+                                - Team Information: Displays the team's abbreviation.
+                                - Inner List: Collection of the team's last five matches.
+                                    - List Item: Represents an individual match outcome.
+                                        - W (Win)
+                                        - L (Loss)
+                                        - D (Draw)
+                        - Component Label: Last 5
+
+                    Rendering Hierarchy:
+
+                    Level 1 - Higher-Level Rendering Function (To Be Defined)
+
+                    Responsibilities:
+                    - Receive the collection of participating teams.
+                    - Select the static parent container from the DOM.
+                    - Dynamically construct the outer list structure.
+                    - Iterate through the participating teams.
+                    - Call renderRecentMatchResult() for each team.
+                    - Assemble the completed component structure.
+                    - Insert the completed structure into the parent container.
+                    - Coordinate the overall rendering and updating of the component.
+
+                    Level 2 - renderRecentMatchResult()
+
+                    Responsibilities:
+                    - Receive a single Team object.
+                    - Construct the HTML structure for an individual team.
+                    - Populate the team's information and abbreviation.
+                    - Create the inner list container for recent match results.
+                    - Extract the lastFiveGames collection from the Team object.
+                    - Call renderMatchResultsList() to populate the inner list.
+                    - Provide the completed team structure to the higher-level function.
+
+                    Level 3 - renderMatchResultsList()
+
+                    Responsibilities:
+                    - Receive the collection of individual match results.
+                    - Iterate through the match results.
+                    - Dynamically generate a list item for each match outcome.
+                    - Populate each list item with its corresponding result.
+                    - Apply the appropriate CSS utility classes.
+                        - W (Win): Lime Green
+                        - L (Loss): Light Red
+                        - D (Draw): Color to be determined
+                    - Preserve the ordering provided by the backend.
+                    - Populate the individual team's match results list.
+
+                    Design Considerations:
+                    - Keep the parent HTML container static.
+                    - Generate repetitive HTML structures dynamically.
+                    - Treat each team as an independent, reusable UI component.
+                    - Delegate responsibilities to smaller, specialized functions.
+                    - Keep lower-level rendering functions independent of team identity.
+                    - Avoid duplicating HTML and rendering logic.
+                    - Maintain a consistent structure regardless of team count.
+                    - Keep backend data processing, DOM manipulation, and CSS styling
+                      separate.
+                    - Support future updates without duplicating existing DOM elements.
+
+                    TODO:
+                    - Refactor the existing hardcoded HTML into a nested list structure.
+                    - Implement the higher-level rendering function.
+                    - Implement renderRecentMatchResult().
+                    - Implement renderMatchResultsList().
+                    - Determine whether lower-level functions should return constructed
+                      DOM elements or directly populate existing DOM elements.
+                    - Define function parameters and TypeScript return types.
+                    - Handle missing elements and empty data collections.
+                    - Integrate the completed component into the parent container.
+                    - Connect rendering functions to the appropriate event listeners.
+                    - Apply the same component-based architecture to other repetitive
+                      UI components throughout the application.
+                -->
+
+                <div class="team-result" id="home-team">
+                    <div> ARS </div>
+                    <ul class="match-resultli">
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-draw font-text-white">D</li>
+                        <li class="resultli bg-win font-text-black">W</li>
+                    </ul>
+
+                </div>
+                <div class="team-result" id="away-team">
+                    <div>CHE </div>
+                    <ul class="match-resultli" >
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-loss font-text-white">L</li>
+                        <li class="resultli bg-win font-text-black">W</li>
+                        <li class="resultli bg-loss font-text-white">L</li>
+                    </ul>
+                </div>
+                <div class="font-text-lightgray"> Last 5 </div>
+
+            </div>
+
+
+            <div class="ScoreBoard">
+                <div class="HomeTeam">
+                    <div class="HomeTeamColor"></div>
+                    <div class="HomeTeamName">ARS</div>
+                </div>
+
+                <div class="Score"> 1 – 0 </div>
+
+                <div class="AwayTeam">
+                    <div class="AwayTeamName">CHE</div>
+                    <div class="AwayTeamColor"></div>
+                </div>
+
+                <div class="Clock">
+                    <span class="ClockDot"></span>
+                    <span class="ClockTime">63'</span>
+                </div>
+                <div class="FormToggle hoverable">
+                    <i data-lucide="chevron-down"  id="down"></i>
+                    <i data-lucide="chevron-up" class="hidden-content" id="up"></i>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<!--Uncomment this to include our update-->
+<!--<script type="module" src="./src/main.ts"></script>-->
+<script type="module" src="/src/fit.js"></script>
+
+<!--Compile with bundling-->
+<!--<script src="football-stream.js" defer></script>-->
+<!-- Icon -->
+<script type="module">
+    import {createIcons, ChevronUp, ChevronDown,  Target,  LayoutGrid, Eye, EyeClosed, Trophy, ChevronRight} from 'lucide';
+    // import widgetData from './src/data/widget-control.json';
+
+    createIcons({
+        icons: {
+            ChevronUp,
+            ChevronDown,
+            Target,
+            LayoutGrid,
+            Eye,
+            EyeClosed,
+            Trophy,
+            ChevronRight
+        }
+    })
+
+    // widgetData.widgets.forEach((widget) => {
+    //     console.log(widget.id);
+    //     console.log(widget.title);
+    //     console.log(widget.description);
+    //     console.log(widget.toggleId);
+    //     console.log(widget.enabled);
+    // });
+
+    const toggleButton = document.querySelector(".FormToggle")
+    const up = document.getElementById('up');
+    const down = document.getElementById('down');
+    const match_list = document.getElementById('match-list-result');
+
+    toggleButton.addEventListener('click', () => {
+        toggleButton.classList.add('click-motion')
+
+        toggleButton.addEventListener('animationend', () => {
+            toggleButton.classList.remove('click-motion');
+        }, { once: true });
+
+
+
+        up?.classList.toggle('hidden-content');
+        down?.classList.toggle('hidden-content');
+        match_list?.classList.toggle('hidden-content');
+        console.log("Toggling")
+    })
+</script>
+<!--Line Up-->
+<script type="module">
+    // import widgetData from './src/data/widget-control.json'
+    import settingData from '/src/data/setting.json'
+
+
+    const line_up_text = document.querySelector(".line-up-text")
+    const line_up = document.querySelector(".line-up")
+    const line_up_box = document.querySelector(".line-up-box")
+
+    const league_table_box = document.querySelector(".league-table-box");
+    const league_table_text = document.querySelector(".league-table-text");
+    const league_table = document.querySelector(".league-table-table");
+
+    const streamer = document.getElementById("streamer-view");
+    const viewer = document.getElementById("viewer-view");
+
+    // const toggle_view_widget = document.querySelector(".widget-control-item-toggle");
+    const toggle_view_widget = document.querySelectorAll(".widget-control-item-toggle");
+
+    const widget_controller = document.querySelector(".widget-control-container");
+    const view_controller = document.querySelector(".right-view-buttton");
+
+    /* ------------------------ widget hider ------------------------------------ */
+    const hide_all = document.getElementById("hide-all");
+
+
+    function hider(hide){
+        switch(hide){
+            case "toggle-live-scoreboard":
+                return document.getElementById("scoreboard")
+            case "toggle-team-lineup":
+                return document.getElementById("line-up")
+            case "toggle-league-table":
+                return document.getElementById("league-table")
+
+            default:
+                console.log("Connot hide element that does not exist");
+        }
+    }
+
+
+    line_up_text.addEventListener('click', () => {
+
+        line_up_box.classList.add('click-motion');
+
+        if (line_up_box.classList.contains('bg-panel-black') &&
+            line_up_text.classList.contains('font-text-white')) {
+
+            line_up_box.classList.replace('bg-panel-black', 'bg-win');
+            line_up_text.classList.replace('font-text-white', 'font-text-black');
+
+        } else if (line_up_box.classList.contains('bg-win') &&
+            line_up_text.classList.contains('font-text-black')) {
+
+            line_up_box.classList.replace('bg-win', 'bg-panel-black');
+            line_up_text.classList.replace('font-text-black', 'font-text-white');
+        }
+
+        line_up_box.addEventListener('animationend', () => {
+
+            line_up_box.classList.remove('click-motion');
+
+        }, { once: true });
+
+        // line_up_box?.classList.remove('bg-panel-black');
+        // line_up?.classList.toggle('hide-line-up');
+        line_up?.classList.toggle('hide-line-up');
+
+        // line_up_box?.classList.add('bg-win');
+
+    })
+
+    league_table_box.addEventListener('click', () => {
+
+        league_table_box.classList.add('click-motion');
+
+        if (league_table_box.classList.contains('bg-panel-black') &&
+            league_table_text.classList.contains('font-text-white')) {
+
+            league_table_box.classList.replace('bg-panel-black', 'bg-win');
+            league_table_text.classList.replace('font-text-white', 'font-text-black');
+
+        } else if (league_table_box.classList.contains('bg-win') &&
+            league_table_text.classList.contains('font-text-black')) {
+
+            league_table_box.classList.replace('bg-win', 'bg-panel-black');
+            league_table_text.classList.replace('font-text-black', 'font-text-white');
+        }
+
+        league_table_box.addEventListener('animationend', () => {
+            league_table_box.classList.remove('click-motion');
+        }, { once: true });
+
+        league_table?.classList.toggle('league-table-hidden');
+    });
+
+    streamer.addEventListener('click', () => {
+        if(viewer.classList.contains('option')) {
+            viewer.classList.remove('option');
+            streamer.classList.add('option');
+        }else{
+            viewer.classList.add('option');
+        }
+    })
+    viewer.addEventListener('click', () => {
+        if(streamer.classList.contains('option')) {
+            streamer.classList.remove('option');
+            viewer.classList.add('option');
+        }else {
+            viewer.classList.remove('option');
+        }
+    })
+
+    toggle_view_widget.forEach((toggle) => {
+
+
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('off');
+
+            const element = hider(toggle.id)
+            element?.classList.toggle('hidden-content')
+        });
+
+        toggle.addEventListener('transitionend', (event) => {
+
+            if (event.propertyName === 'left') {
+
+                if (toggle.classList.contains('off')) {
+                    toggle.classList.replace('bg-lime-green', 'bg-draw');
+                } else {
+                    toggle.classList.replace('bg-draw', 'bg-lime-green');
+                }
+
+            }
+
+        });
+
+
+
+    });
+
+    // toggle_view_widget.addEventListener('transitionend', (event) => {
+    //     if (event.propertyName === 'left') {
+    //         toggle_view_widget.classList.toggle('bg-lime-green');
+    //         toggle_view_widget.classList.toggle('bg-draw');
+    //     }
+    // });
+
+    view_controller.addEventListener('click', () => {
+        widget_controller.classList.toggle('hidden-content');
+    })
+
+    hide_all.addEventListener('click', () => {
+        // hide_all.classList.toggle('hidden-content');
+        settingData.widgetItemList.forEach((item) => {
+            const element = document.getElementById(item)
+            element?.classList.toggle('hidden-content');
+        })
+
+        const eye_open = document.getElementById("eye-open");
+        const eye_close = document.getElementById("eye-close");
+        eye_open.classList.toggle('hidden-content');
+        eye_close.classList.toggle('hidden-content');
+
+    })
+</script>
+
+<script type="module">
+    import {renderContinentalLeague, renderLeagueSelector} from './src/control/component/LeagueItems.ts';
+    import leagueData from './src/data/leagues.json';
+
+    const setup = document.getElementById("setup");
+
+    // Populate league selection components
+    renderLeagueSelector(leagueData.leagues);
+
+    // Automatically open the setup dialog
+    setup.showModal();
+
+    // Prevent users from dismissing setup with Escape
+    setup.addEventListener("cancel", (event) => {
+        event.preventDefault();
+    })
+
+    // match_row.addEventListener("click", () => {
+    //     setup.close();
+    // });
+
+</script>
+<script>
+    const backbutton = document.getElementById('back-button');
+    const setup_one = document.getElementById("set-up-step-one")
+    const setup_two = document.getElementById("set-up-step-two")
+    backbutton.addEventListener('click', () => {
+        setup_two.classList.add('hidden-content');
+        setup_one.classList.remove('hidden-content');
+
+    })
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+.venv.nosync/
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Generated gRPC code (rebuilt from proto/)
+packages/contracts/src/soccerstream_contracts/**/*_pb2.py
+packages/contracts/src/soccerstream_contracts/**/*_pb2.pyi
+packages/contracts/src/soccerstream_contracts/**/*_pb2_grpc.py
+
+# Extension
+extension/node_modules/
+extension/dist/
+extension/.output/
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

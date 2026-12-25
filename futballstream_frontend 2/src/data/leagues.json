@@ -1,7 +1,7 @@
 {
   "leagues": [
     {
-      "id": ["39"],
+      "id": "39",
       "internalId": "010",
       "code": "EPL",
       "name": "Premier League",
@@ -10,7 +10,7 @@
       "color": "#8B5CF6"
     },
     {
-      "id": [],
+      "id": "50",
       "internalId": "020",
       "code": "LIGA",
       "name": "La Liga",
@@ -19,7 +19,7 @@
       "color": "#F97316"
     },
     {
-      "id": [],
+      "id": "27",
       "internalId": "030",
       "code": "BL",
       "name": "Bundesliga",
@@ -28,7 +28,7 @@
       "color": "#E5484D"
     },
     {
-      "id": [],
+      "id": "28",
       "internalId": "040",
       "code": "SA",
       "name": "Serie A",
@@ -37,7 +37,7 @@
       "color": "#3E6FD8"
     },
     {
-      "id": [],
+      "id": "46",
       "internalId": "050",
       "code": "L1",
       "name": "Ligue 1",
@@ -46,7 +46,7 @@
       "color": "#2BB3A3"
     },
     {
-      "id": [],
+      "id": "88",
       "internalId": "000",
       "code": "UCL",
       "name": "Champions League",

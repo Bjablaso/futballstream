@@ -84,15 +84,7 @@ export interface League {
     country: string;
     type: string;
     color: string;
-
-    // todayMatch: Match[];
-    // Renamed to represent a collection of matches.
-
     todayMatches: Match[];
-
-    // leaguesTable: Team[];
-    // Renamed because one league contains one standings table.
-
     leagueTable: Team[];
 }
 
@@ -129,29 +121,22 @@ export type MatchStatus =
     | "SUSP"; // Suspended
 
 export interface Match {
-    fixtureId: number;
+    fixtureId: string;
     kickoffUtc: string;
     status: MatchStatus;
-
     // Current elapsed match time in minutes.
     elapsed: number | null;
-
     home: Team;
     away: Team;
-
     // score: { home: number; away: number };
     // Reuse the existing Score interface.
-
     score: Score;
-
     // Starting lineups may be unavailable before kickoff.
-
     homeLineup: Lineup | null;
     awayLineup: Lineup | null;
-
     // Collection of events associated with this match.
-
     events: MatchEvent[];
+    minutes: string | null;
 }
 
 
@@ -301,63 +286,22 @@ export type MatchEventType =
  * can push to the application.
  */
 export type ServerMessage =
-
-// Widget layout is managed separately.
-// | {
-//     type: "layout";
-//     widgets: Record<WidgetName, WidgetLayout>;
-//     overlayVisible: boolean;
-// }
-
-// Populate today's available matches.
-    | { type: "matches";  leagueId: number; matches: Match[]; }
-
-    // Populate or replace a complete match.
+    { type: "matches";  leagueId: number; matches: Match[]; }
     | { type: "match";  leagueId: number; match: Match; }
-
     // Update the current match score.
     | { type: "score"; fixtureId: number; score: Score; elapsed: number | null; status: MatchStatus; }
-
     // Update the match clock and status.
-    | {
-    type: "match-status";
-    fixtureId: number;
-    elapsed: number | null;
-    status: MatchStatus;
-}
-
+    | { type: "match-status"; fixtureId: number; elapsed: number | null; status: MatchStatus; }
     // Update team lineups.
-    | {
-    type: "lineup";
-    fixtureId: number;
-    homeLineup: Lineup | null;
-    awayLineup: Lineup | null;
-}
-
+    | { type: "lineup"; fixtureId: number; homeLineup: Lineup | null; awayLineup: Lineup | null; }
     // Update league standings.
-    | {
-    type: "league-table";
-    leagueId: number;
-    leagueTable: Team[];
-}
-
+    | { type: "league-table"; leagueId: number; leagueTable: Team[]; }
     // Register an event in match history.
-    | {
-    type: "event";
-    event: MatchEvent;
-}
-
+    | { type: "event"; event: MatchEvent; }
     // Display an incoming event notification.
-    | {
-    type: "alert";
-    alert: MatchEventAlert;
-}
-
+    | { type: "alert"; alert: MatchEventAlert; }
     // Notify the application of delayed live data.
-    | {
-    type: "delayed";
-    fixtureId: number;
-};
+    | { type: "delayed"; fixtureId: number; };
 
 
 /* ============================================================
@@ -370,19 +314,27 @@ export type ServerMessage =
  */
 export type SubscriptionType =
     | "league-selector"
-    | "match-selector"
+    | "match-selection"
     | "scoreboard"
     | "clock"
     | "lineup"
     | "league-table"
-    | "alert";
+    | "alert"
+    | "score"
+    | "time"
+    | "match";
 
 
 /**
  * Represents a callback function registered by a component
  * to receive updated application information.
  */
-export type Listener = (state: FutballStore) => void;
+
+export type stateType = FutballStore | League | MatchEventAlert
+// export type Listener<T extends stateType = FutballStore> = (state: T) => void;
+export type Listener<T extends stateType> =
+    (state: T,
+     action: StoreAction) => void;
 
 
 /**

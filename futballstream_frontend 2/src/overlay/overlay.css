@@ -1,0 +1,7 @@
+/*
+ * Overlay styles.
+ * The page is a fixed 1920 x 1080 canvas with a transparent background, so
+ * anything not drawn here lets the video show through in OBS.
+ * Widgets are absolutely positioned; their positions come from the session
+ * layout as percentages of the canvas.
+ */

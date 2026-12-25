@@ -19,64 +19,64 @@
 </head>
 <body>
 
-<!--<dialog id="setup" class="hidden-content">-->
-<!--    <div class="widget-match-selector border hidden-content" id="set-up-step-two">-->
-<!--        <div class="widget-match-selector-header">-->
-<!--            <div class="match-icon bg-bluish-black font-text-white hoverable" id="back-button"> &lt; </div>-->
-<!--            <span class="match-instruction font-3xs font-text-blueish-black"> STEP 2 OF 2 · CHAMPIONS LEAGUE</span>-->
-<!--            <span class="match-title font-sm font-text-white"> Match of the day</span>-->
-<!--            <span class="match-description font-2xs font-text-lightgray"> Pick the match you want on your stream.</span>-->
-<!--        </div>-->
-<!--        <div class="widget-match-selector-body">-->
+<dialog id="setup" >
+    <div class="widget-match-selector border hidden-content" id="set-up-step-two">
+        <div class="widget-match-selector-header">
+            <div class="match-icon bg-bluish-black font-text-white hoverable" id="back-button"> &lt; </div>
+            <span class="match-instruction font-3xs font-text-blueish-black"> STEP 2 OF 2 · CHAMPIONS LEAGUE</span>
+            <span class="match-title font-sm font-text-white"> Match of the day</span>
+            <span class="match-description font-2xs font-text-lightgray"> Pick the match you want on your stream.</span>
+        </div>
+        <div class="widget-match-selector-body">
 
-<!--            &lt;!&ndash;                <div class="match-row bg-bluish-black hoverable">&ndash;&gt;-->
+            <!--                <div class="match-row bg-bluish-black hoverable">-->
 
-<!--            &lt;!&ndash;                    <div class="match-home font-text-white">&ndash;&gt;-->
-<!--            &lt;!&ndash;                        <span>Arsenal</span>&ndash;&gt;-->
-<!--            &lt;!&ndash;                        <div class="match-team-color bg-home"></div>&ndash;&gt;-->
-<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+            <!--                    <div class="match-home font-text-white">-->
+            <!--                        <span>Arsenal</span>-->
+            <!--                        <div class="match-team-color bg-home"></div>-->
+            <!--                    </div>-->
 
-<!--            &lt;!&ndash;                    <div class="match-score font-text-lightgray">&ndash;&gt;-->
-<!--            &lt;!&ndash;                        1-0&ndash;&gt;-->
-<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+            <!--                    <div class="match-score font-text-lightgray">-->
+            <!--                        1-0-->
+            <!--                    </div>-->
 
-<!--            &lt;!&ndash;                    <div class="match-away font-text-white">&ndash;&gt;-->
-<!--            &lt;!&ndash;                        <div class="match-team-color bg-away"></div>&ndash;&gt;-->
-<!--            &lt;!&ndash;                        <span>Chelsea</span>&ndash;&gt;-->
-<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+            <!--                    <div class="match-away font-text-white">-->
+            <!--                        <div class="match-team-color bg-away"></div>-->
+            <!--                        <span>Chelsea</span>-->
+            <!--                    </div>-->
 
-<!--            &lt;!&ndash;                    <div class="match-status bg-lime-green font-text-black">&ndash;&gt;-->
-<!--            &lt;!&ndash;                        LIVE 63'&ndash;&gt;-->
-<!--            &lt;!&ndash;                    </div>&ndash;&gt;-->
+            <!--                    <div class="match-status bg-lime-green font-text-black">-->
+            <!--                        LIVE 63'-->
+            <!--                    </div>-->
 
-<!--            &lt;!&ndash;                </div>&ndash;&gt;-->
+            <!--                </div>-->
 
 
-<!--        </div>-->
+        </div>
 
-<!--    </div>-->
-<!--    <div class="widget-league-selector border " id="set-up-step-one">-->
+    </div>
+    <div class="widget-league-selector border " id="set-up-step-one">
 
-<!--        <div class="widget-league-selector-item font-xs font-text-lightgray">-->
-<!--            Step 1 of 2-->
-<!--        </div>-->
-<!--        <div class="widget-league-selector-item font-sm font-text-white ">-->
-<!--            Pick a league-->
-<!--        </div>-->
-<!--        <div class="widget-league-selector-item font-text-lightgray font-xxs ">-->
-<!--            Choose the competition you are watching along to-->
-<!--        </div>-->
-<!--        <div class="widget-league-selector-item ">-->
-<!--            <div class="league-selector-item-select">-->
+        <div class="widget-league-selector-item font-xs font-text-lightgray">
+            Step 1 of 2
+        </div>
+        <div class="widget-league-selector-item font-sm font-text-white ">
+            Pick a league
+        </div>
+        <div class="widget-league-selector-item font-text-lightgray font-xxs ">
+            Choose the competition you are watching along to
+        </div>
+        <div class="widget-league-selector-item ">
+            <div class="league-selector-item-select">
 
-<!--            </div>-->
-<!--        </div>-->
-<!--        <div class="widget-league-selector-item league-selector-item-five bg-bluish-black hoverable">-->
+            </div>
+        </div>
+        <div class="widget-league-selector-item league-selector-item-five bg-bluish-black hoverable">
 
-<!--        </div>-->
-<!--    </div>-->
+        </div>
+    </div>
 
-<!--</dialog>-->
+</dialog>
 
 <div id="app" >
     <div class="TopContainer font-xs">
@@ -593,7 +593,7 @@
 </script>
 
 <script type="module">
-    import {renderContinentalLeague, renderLeagueSelector} from './src/control/component/LeagueItems.ts';
+    import { renderLeagueSelector} from './src/control/component/LeagueItems.ts';
     import leagueData from './src/data/leagues.json';
 
     const setup = document.getElementById("setup");
@@ -623,6 +623,16 @@
         setup_one.classList.remove('hidden-content');
 
     })
+</script>
+<script type="module">
+    import { registerObservers } from "/src/shared/observers.ts";
+    import { registerLeagueSelection, registureMatchSelection} from "/src/control/component/user-interactions.ts";
+
+
+    registerObservers();
+    registerLeagueSelection();
+    registureMatchSelection();
+
 </script>
 
 </body>

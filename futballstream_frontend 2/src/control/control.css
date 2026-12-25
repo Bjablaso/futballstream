@@ -558,7 +558,8 @@
     width: 100%;
     height: auto;
     gap: 16px;
-    box-sizing: border-box;
+
+    border: 1px solid red;
 }
 .league-selector-item-select-item {
     display: flex;

@@ -245,3 +245,7 @@ html, body {
 .font-3xs{
     font-size: var(--font-size-fuball-zstream-xxxs);
 }
+
+.border{
+    border: 1px solid red;
+}

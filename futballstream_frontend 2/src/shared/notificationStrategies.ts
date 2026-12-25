@@ -1,7 +1,8 @@
 import type {
     NotificationStrategy,
-    StoreAction
+    StoreAction, SubscriptionType
 } from "../shared/types";
+import {updateMatchClock} from "./observers.ts";
 
 /**
  * ============================================================
@@ -32,6 +33,15 @@ import type {
 /**
  * Notify all relevant components during initialization.
  */
+// export type SubscriptionType =
+//     | "league-selector"
+//     | "match-selector"
+//     | "scoreboard"
+//     | "clock"
+//     | "lineup"
+//     | "league-table"
+//     | "alert";
+
 const initialLoadStrategy: NotificationStrategy = (
     action,
     state
@@ -49,7 +59,19 @@ const initialLoadStrategy: NotificationStrategy = (
 const leagueSelectionStrategy: NotificationStrategy = (
     action,
     state
-) => {
+):SubscriptionType[] => {
+    switch (action.type){
+        case "select-league":
+            // const availableLeague = state.leagues
+            // const league = state.leagues.find(league =>
+            //     action.leagueId.some(dataId => dataId === String(league.id))
+            // );
+            return [
+                "match-selection"
+            ]
+
+    }
+
 
     // Identify subscribers dependent on the selected league.
 
@@ -104,7 +126,7 @@ const matchStatusStrategy: NotificationStrategy = (
 /**
  * Handle incoming lineup information.
  */
-const lineupStrategy: NotificationStrategy = (
+export const lineupStrategy: NotificationStrategy = (
     action,
     state
 ) => {
@@ -194,11 +216,15 @@ export function selectNotificationStrategy(
     action: StoreAction
 ): NotificationStrategy {
 
-    // Inspect the action type.
+    switch (action.type) {
+        case "select-league":
+            return leagueSelectionStrategy;
+        case "initial-load":
+            return initialLoadStrategy;
+        case "select-match":
+            return matchSelectionStrategy;
+        default:
+            return () => []
 
-    // Select and return the corresponding strategy function.
-
-    // Do not execute the strategy here.
-
-    return () => [];
+    }
 }

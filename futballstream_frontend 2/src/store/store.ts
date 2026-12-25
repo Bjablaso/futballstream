@@ -2,7 +2,7 @@ import type {
     FutballStore,
     StoreAction,
     SubscriptionType,
-    Listener
+    Listener, stateType
 } from "../shared/types";
 
 import { footballReducer } from "../shared/futballReducer";
@@ -10,6 +10,7 @@ import { initialState } from "../shared/initialState";
 import {
     selectNotificationStrategy
 } from "../shared/notificationStrategies";
+import {data} from "../shared/data.ts";
 
 
 /**
@@ -85,7 +86,7 @@ export class Store {
     private state: FutballStore;
 
     // Collection of registered subscriber groups.
-    private listeners: Map<SubscriptionType, Set<Listener>>
+    private listeners: Map<SubscriptionType, Set<Listener<any>>>
         = new Map();
 
 
@@ -98,7 +99,13 @@ export class Store {
     }
 
 
-    /**
+    /** for( let [key, value] of this.listeners ) {
+     for(let strategy of strategySubType) {
+     if(typeof key === strategy) {
+
+     }
+     }
+     }
      * Retrieve the current application state.
      */
     getState(): Readonly<FutballStore> {
@@ -110,19 +117,18 @@ export class Store {
     /**
      * Register an observer under a subscription group.
      */
-    subscribe(
+    subscribe<T extends stateType>(
         type: SubscriptionType,
-        listener: Listener
+        listener: Listener<T>
     ): () => void {
 
-        // Check whether the subscription group exists.
 
-        // Create a new Set if the group does not exist.
+       if(!this.listeners.has(type)) {
+           this.listeners.set(type, new Set<Listener<T>>());
+       }
 
-        // Register the listener under the corresponding group.
-
-        // Return a function that removes the subscription.
-
+       const subscriptionGroup = this.listeners.get(type);
+       subscriptionGroup?.add(listener);
         return () => {};
     }
 
@@ -130,16 +136,19 @@ export class Store {
     /**
      * Remove a registered observer.
      */
-    unsubscribe(
+    unsubscribe<T extends stateType>(
         type: SubscriptionType,
-        listener: Listener
+        listener: Listener<T>
     ): void {
 
         // Retrieve the corresponding subscription group.
+        const subscriptionGroup = this.listeners.get(type);
 
-        // Remove the specified listener.
+        subscriptionGroup?.delete(listener);
 
-        // Remove the group if it no longer contains listeners.
+        if(subscriptionGroup?.size === 0) {
+            this.listeners.delete(type);
+        }
 
     }
 
@@ -149,15 +158,17 @@ export class Store {
      */
     dispatch(action: StoreAction): void {
 
-        // Pass the current state and action to the reducer.
-
         // Retrieve the resulting state.
+        // Pass the current state and action to the reducer.
+        const newState: FutballStore = footballReducer( this.state, action );
 
-        // Determine whether the state has changed.
+        if(!newState) return;
 
-        // Replace the existing state with the updated state.
 
-        // Pass the original action to notify().
+        if(this.state !== newState) {
+            this.state = newState;
+        }
+        this.notify(action);
 
     }
 
@@ -168,17 +179,19 @@ export class Store {
     private notify(action: StoreAction): void {
 
         // Select the appropriate notification strategy.
-
         // Execute the strategy using the action and current state.
+        const strategy = selectNotificationStrategy(action)
+        strategy(action, this.state)
 
         // Retrieve the affected subscription groups.
+        const notificationStrategy = selectNotificationStrategy(action)
+        const strategySubType = notificationStrategy(action, this.state)
 
-        // Iterate through the selected groups.
-
-        // Retrieve each group's registered listeners.
-
-        // Execute the corresponding callback functions.
-
+        for (let types of strategySubType) {
+            this.listeners.get(types)?.forEach((item)=>{
+                item(this.state, action)
+            })
+        }
     }
 
 }

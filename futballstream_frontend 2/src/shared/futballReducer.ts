@@ -40,10 +40,10 @@ export function footballReducer(
             // Populate the store with available leagues.
             return state;
 
-        case "select-league":
-            // Update the selected league.
-            // Clear any previous match selection.
-            return state;
+        // case "select-league":
+        //     // Update the selected league.
+        //     // Clear any previous match selection.
+        //     return state;
 
         case "matches":
             // Locate the corresponding league.

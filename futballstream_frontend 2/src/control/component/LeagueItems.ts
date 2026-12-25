@@ -2,17 +2,22 @@ import {League, Match} from "../../shared/types";
 import { createIcons, Trophy, ChevronRight } from "lucide";
 
 
+
+
 function createLeagueItem(league: League): HTMLDivElement {
 
     // Create the main league container
-    const league_item = document.createElement("div");
+    const league_item = document.createElement("league-selector-item-select-item");
     const setup_one = document.getElementById("set-up-step-one")
     const setup_two = document.getElementById("set-up-step-two")
     league_item.classList.add(
         "league-selector-item-select-item",
         "bg-bluish-black",
-        "hoverable"
+        "hoverable",
+        "border"
+
     );
+
 
     league_item.id = league.internalId;
 
@@ -234,3 +239,5 @@ function renderMatchSelector(matches: Match[]): void {
         container.append(match_item);
     });
 }
+
+

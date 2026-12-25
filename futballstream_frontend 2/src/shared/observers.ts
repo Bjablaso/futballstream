@@ -1,5 +1,13 @@
-import type { FutballStore } from "../shared/types";
-import { store } from "../store/store";
+import {ClientAction, FutballStore, League, Match, StoreAction} from "../shared/types";
+
+
+import {
+    renderMatchSelection,
+    updateMatchItem,
+    updateMatchScore,
+    updateMatchStatus,
+} from "../control/component/MatchItems.ts";
+import {store} from "../store/store.ts";
 
 /**
  * ============================================================
@@ -23,8 +31,72 @@ import { store } from "../store/store";
  */
 
 
+
+/* -------------------------------------------------------------------------- */
+/*                          MATCH SELECTOR OBSERVERS                           */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Handles initial rendering and league selection changes.
+ */
+export function renderInitailLeagueMatches(
+    state: FutballStore,
+    action: StoreAction
+): void {
+
+    // Verify the action type.
+    if (action.type !== "select-league") return;
+
+    // Retrieve the corresponding league from the store.
+    const league = state.leagues.find(
+        item => action.leagueId.includes(String(item.id))
+    );
+
+    if (!league) return;
+
+    // Render the selected league's matches.
+    renderMatchSelection(league);
+}
+/**
+ * Updates an entire individual match component.
+ */
+export function matchObserver(
+    state: Match
+): void {
+
+    updateMatchItem(state);
+}
+
+
+/**
+ * Updates only the corresponding match score.
+ */
+export function matchScoreObserver(
+    state: Match
+): void {
+
+    updateMatchScore(state.fixtureId, state.score);
+}
+
+
+/**
+ * Updates the corresponding match clock and status.
+ */
+export function matchClockObserver(
+    state: Match
+): void {
+
+    updateMatchStatus(state.fixtureId, state);
+}
+
+
+
+
+
+
+
 export function updateLeagueSelector(
-    state: FutballStore
+    state: Match
 ): void {
 
     // Retrieve available leagues.
@@ -34,8 +106,10 @@ export function updateLeagueSelector(
 
 
 export function updateMatchSelector(
-    state: FutballStore
+    state: Match
 ): void {
+
+
 
     // Retrieve the selected league.
 
@@ -112,7 +186,22 @@ export function updateEventAlert(
 /**
  * Register application observers during initialization.
  */
+
+ type SubscriptionType =
+    | "league-selector"
+    | "match-selector"
+    | "scoreboard"
+    | "clock"
+    | "lineup"
+    | "league-table"
+    | "alert"
+    | "score"
+    | "time"
+    | "match";
 export function registerObservers(): void {
+    ////////////////////// User Action //////////////
+
+    store.subscribe("match-selection", renderInitailLeagueMatches)
 
     // Register league selector observer.
 

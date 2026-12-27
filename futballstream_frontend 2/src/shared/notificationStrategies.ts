@@ -2,7 +2,7 @@ import type {
     NotificationStrategy,
     StoreAction, SubscriptionType
 } from "../shared/types";
-import {updateMatchClock} from "./observers.ts";
+
 
 /**
  * ============================================================
@@ -85,9 +85,33 @@ const leagueSelectionStrategy: NotificationStrategy = (
 const matchSelectionStrategy: NotificationStrategy = (
     action,
     state
-) => {
+): SubscriptionType[] => {
+    switch (action.type) {
+        case "select-match":
+            return [
+                "match-selected",
+            ]
+    }
 
     // Identify all components dependent on the selected match.
+
+    return [];
+};
+
+/**
+ * Handle incoming league standings.
+ */
+const leagueTableStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+    switch (action.type){
+        case "table-selector":
+            return [
+                "table-selected"
+            ]
+    }
+    // Identify league table subscribers.
 
     return [];
 };
@@ -139,18 +163,7 @@ export const lineupStrategy: NotificationStrategy = (
 };
 
 
-/**
- * Handle incoming league standings.
- */
-const leagueTableStrategy: NotificationStrategy = (
-    action,
-    state
-) => {
 
-    // Identify league table subscribers.
-
-    return [];
-};
 
 
 /**
@@ -223,6 +236,8 @@ export function selectNotificationStrategy(
             return initialLoadStrategy;
         case "select-match":
             return matchSelectionStrategy;
+        case "table-selector":
+            return leagueTableStrategy;
         default:
             return () => []
 

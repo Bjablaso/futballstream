@@ -50,11 +50,6 @@ export function footballReducer(
             // Populate its collection of today's matches.
             return state;
 
-        case "select-match":
-            // Update the selected match ID.
-            // Clear previous match-specific alerts.
-            return state;
-
         case "match":
             // Insert or update the complete match information.
             return state;
@@ -89,6 +84,12 @@ export function footballReducer(
         case "delayed":
             // Update the live data delay indicator.
             return state;
+        case "select-match" :
+
+            return{
+                ...state,
+                selectFixtureID: action.fixtureId
+            }
 
         default:
             return state;

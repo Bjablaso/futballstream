@@ -197,14 +197,14 @@
                             <div>Pts</div>
                         </div>
 
-                        <!-- First Row -->
-                        <div class="league-table-row font-text-white">
-                            <div>1</div>
-                            <div>Arsenal</div>
-                            <div>6</div>
-                            <div>+11</div>
-                            <div>16</div>
-                        </div>
+<!--                        &lt;!&ndash; First Row &ndash;&gt;-->
+<!--                        <div class="league-table-row font-text-white">-->
+<!--                            <div>1</div>-->
+<!--                            <div>Arsenal</div>-->
+<!--                            <div>6</div>-->
+<!--                            <div>+11</div>-->
+<!--                            <div>16</div>-->
+<!--                        </div>-->
                     </div>
                     <div class="league-table-footer"></div>
                 </div>
@@ -218,7 +218,7 @@
     </div>
     <div class="BottomContainer">
         <div class="containerScoreBoard hidden-content" id="scoreboard">
-            <div class="leagueheader font-sm"> EPL </div>
+            <div class="leagueheader font-sm"> </div>
             <div class="containerfivematchresult fistteam bg-black font-text-white hidden-content"
 
                  id="match-list-result">
@@ -318,23 +318,23 @@
 
                 <div class="team-result" id="home-team">
                     <div> ARS </div>
-                    <ul class="match-resultli">
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-draw font-text-white">D</li>
-                        <li class="resultli bg-win font-text-black">W</li>
+                    <ul class="match-resultli" id="home-team-result">
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-draw font-text-white">D</li>-->
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
                     </ul>
 
                 </div>
                 <div class="team-result" id="away-team">
                     <div>CHE </div>
-                    <ul class="match-resultli" >
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-loss font-text-white">L</li>
-                        <li class="resultli bg-win font-text-black">W</li>
-                        <li class="resultli bg-loss font-text-white">L</li>
+                    <ul class="match-resultli" id="away-team-result" >
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-loss font-text-white">L</li>-->
+<!--                        <li class="resultli bg-win font-text-black">W</li>-->
+<!--                        <li class="resultli bg-loss font-text-white">L</li>-->
                     </ul>
                 </div>
                 <div class="font-text-lightgray"> Last 5 </div>
@@ -345,19 +345,19 @@
             <div class="ScoreBoard">
                 <div class="HomeTeam">
                     <div class="HomeTeamColor"></div>
-                    <div class="HomeTeamName">ARS</div>
+                    <div class="HomeTeamName"></div>
                 </div>
 
-                <div class="Score"> 1 – 0 </div>
+                <div class="Score">  </div>
 
                 <div class="AwayTeam">
-                    <div class="AwayTeamName">CHE</div>
+                    <div class="AwayTeamName"></div>
                     <div class="AwayTeamColor"></div>
                 </div>
 
                 <div class="Clock">
                     <span class="ClockDot"></span>
-                    <span class="ClockTime">63'</span>
+                    <span class="ClockTime"></span>
                 </div>
                 <div class="FormToggle hoverable">
                     <i data-lucide="chevron-down"  id="down"></i>
@@ -619,19 +619,20 @@
     const setup_one = document.getElementById("set-up-step-one")
     const setup_two = document.getElementById("set-up-step-two")
     backbutton.addEventListener('click', () => {
-        setup_two.classList.add('hidden-content');
-        setup_one.classList.remove('hidden-content');
+        setup_two.classList.toggle('hidden-content');
+        setup_one.classList.toggle('hidden-content');
 
     })
 </script>
 <script type="module">
     import { registerObservers } from "/src/shared/observers.ts";
-    import { registerLeagueSelection, registureMatchSelection} from "/src/control/component/user-interactions.ts";
+    import { registerLeagueSelection, registureMatchSelection, registerTableSelection} from "/src/control/component/user-interactions.ts";
 
 
     registerObservers();
     registerLeagueSelection();
     registureMatchSelection();
+    registerTableSelection()
 
 </script>
 

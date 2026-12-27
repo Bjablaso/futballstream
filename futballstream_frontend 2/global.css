@@ -150,7 +150,7 @@ html, body {
 
 .ScoreBoard {
     display: inline-grid;                     /* sizes to its content */
-    grid-template-columns: 1fr auto 1fr auto auto;
+    grid-template-columns: max-content auto max-content auto auto;
     /*                     home score away clock toggle */
     align-items: stretch; /* every part full height */
     justify-content: center;

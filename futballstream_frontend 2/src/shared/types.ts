@@ -55,19 +55,10 @@ export type ResultColor = "#C6F24E" | "#E5484D" | "#4A525D";
 
 export interface Team {
     teamInfo: TeamInfo;
-
-    // scores: number | null;
-    // Moved to Match.score to prevent duplicate score information.
-
-    // formation: string | null;
-    // Moved to Lineup because formations can change between matches.
-
-    // gamePlayed: number | 0;
-    // The number type already includes zero.
-
     gamePlayed: number;
     goalDifference: number;
     pointAccumulated: number;
+    tablePosition: number;
     lastFiveGames: GameResult[];
 }
 
@@ -214,32 +205,20 @@ export interface FutballStore {
     // Available leagues and their associated football data.
 
     leagues: League[];
-
     /* ---------------- Streamer Selections ---------------- */
-
     // References League.internalId
     selectedLeagueId: string | null;
-
+    selectFixtureID: string | null;
     // References Match.fixtureId
-    selectedMatchId: number | null;
-
 
     /* ---------------- Match Alerts ----------------------- */
-
     // alert: MatchEventAlert;
     // Allow null when there is no active alert.
-
     alert: MatchEventAlert | null;
-
-
     /* ---------------- Result Colors ---------------------- */
-
     // resultColor: ResultColor;
     // Moved outside the store into static resultColors configuration.
-
-
     /* ---------------- Application Status ----------------- */
-
     loading: boolean;
 
     error: string | null;
@@ -256,10 +235,9 @@ export const emptyTeam = (): Team => ({
         logoUrl: null,
         color: null
     },
-
     // formation: '', // Moved to Lineup
     // scores: null,  // Moved to Match.score
-
+    tablePosition: 0,
     gamePlayed: 0,
     goalDifference: 0,
     pointAccumulated: 0,
@@ -315,6 +293,8 @@ export type ServerMessage =
 export type SubscriptionType =
     | "league-selector"
     | "match-selection"
+    | "match-selected"
+    | "table-selected"
     | "scoreboard"
     | "clock"
     | "lineup"
@@ -352,7 +332,15 @@ export type ClientAction =
 }
     | {
     type: "select-match";
-    fixtureId: number;
+    fixtureId: string;
+}
+|{
+    type: "table-selector";
+    fixtureId: string;
+}
+|{
+    type: "set-selected-match";
+    fixtureId: string;
 };
 
 

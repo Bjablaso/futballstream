@@ -8,6 +8,15 @@ import {
     updateMatchStatus,
 } from "../control/component/MatchItems.ts";
 import {store} from "../store/store.ts";
+import { findLeagueFromFixture, findMatchFixture} from "./data.ts";
+import {
+    updateLastFiveMatchRecord,
+    updateLeagueName, updateMatchClock,
+    updateScoreBoardHomeAwayName,
+    updateScoreBoardHomeTeamName,
+    updateScoreBoardMatchScore
+} from "../control/component/ScoreboardItem.ts";
+import {updateTableItem} from "../control/component/Table.ts";
 
 /**
  * ============================================================
@@ -39,7 +48,7 @@ import {store} from "../store/store.ts";
 /**
  * Handles initial rendering and league selection changes.
  */
-export function renderInitailLeagueMatches(
+function renderInitailLeagueMatches(
     state: FutballStore,
     action: StoreAction
 ): void {
@@ -89,8 +98,105 @@ export function matchClockObserver(
     updateMatchStatus(state.fixtureId, state);
 }
 
+ function scoreboardHomeTeamName(
+    state: FutballStore,
+    action: StoreAction,
+ ):void  {
+    const fixture = findMatchFixture(action, state);
 
+    if (!fixture) return console.log("No fixture found.");
+     updateScoreBoardHomeTeamName(fixture)
 
+}
+ function scoreboardHomeAwayName(
+    state: FutballStore,
+    action: StoreAction, ): void {
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return console.log("No fixture found.");
+     updateScoreBoardHomeAwayName(fixture)
+
+}
+
+function scoreboardMatchScore(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return console.log("No fixture found.");
+    updateScoreBoardMatchScore(fixture)
+
+}
+
+function scoreboardTime(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return console.log("No fixture found.");
+    updateMatchClock(fixture.minutes)
+
+}
+function scoreboardLeagueName(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+    const league = findLeagueFromFixture(action, state);
+
+    if (!league) return console.log("No league found.");
+    updateLeagueName(league.code);
+}
+function scoreboardLastFiveHomeCode(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+
+}
+function scoreboardLastFiveAwayCode(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+
+}
+function scoreboardLastFiveHomeRecord(
+    state: FutballStore,
+    action: StoreAction,
+): void{
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return console.log("No fixture found.");
+    const homeTeam = fixture.home
+
+    updateLastFiveMatchRecord(homeTeam.lastFiveGames, "#home-team-result")
+}
+function scoreboardLastFiveAwayRecord(
+    state: FutballStore,
+    action: StoreAction
+
+): void{
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return console.log("No fixture found.");
+    const homeTeam = fixture.away
+
+    updateLastFiveMatchRecord(homeTeam.lastFiveGames, "#away-team-result")
+
+}
+
+export function updateLeagueTable(
+    state: FutballStore,
+    action: StoreAction
+): void {
+
+    console.log("League table observer executed");
+
+    const league = findLeagueFromFixture(action, state);
+    const fixture = findMatchFixture(action, state);
+
+    console.log("League:", league);
+    console.log("Fixture:", fixture);
+
+    if (!league || !fixture) return;
+
+    updateTableItem(league, fixture);
+}
 
 
 
@@ -99,9 +205,6 @@ export function updateLeagueSelector(
     state: Match
 ): void {
 
-    // Retrieve available leagues.
-
-    // Create or update league selection components.
 }
 
 
@@ -125,26 +228,17 @@ export function updateMatchSelector(
 }
 
 
-export function updateScoreboard(
-    state: FutballStore
-): void {
-
-    // Retrieve the selected match.
-
-    // Update team information when necessary.
-
-    // Update the home and away scores.
-}
 
 
-export function updateMatchClock(
-    state: FutballStore
-): void {
 
-    // Retrieve the selected match.
-
-    // Update elapsed time and match status.
-}
+// export function updateMatchClock(
+//     state: FutballStore
+// ): void {
+//
+//     // Retrieve the selected match.
+//
+//     // Update elapsed time and match status.
+// }
 
 
 export function updateLineup(
@@ -159,16 +253,7 @@ export function updateLineup(
 }
 
 
-export function updateLeagueTable(
-    state: FutballStore
-): void {
 
-    // Retrieve the selected league's standings.
-
-    // Update existing team rows.
-
-    // Reorder rows when standings change.
-}
 
 
 export function updateEventAlert(
@@ -187,21 +272,32 @@ export function updateEventAlert(
  * Register application observers during initialization.
  */
 
- type SubscriptionType =
-    | "league-selector"
-    | "match-selector"
-    | "scoreboard"
-    | "clock"
-    | "lineup"
-    | "league-table"
-    | "alert"
-    | "score"
-    | "time"
-    | "match";
+ // type SubscriptionType =
+ //    | "league-selector"
+ //    | "match-selector"
+ //    | "scoreboard"
+ //    | "clock"
+ //    | "lineup"
+ //    | "league-table"
+ //    | "alert"
+ //    | "score"
+ //    | "time"
+ //    | "match";
 export function registerObservers(): void {
     ////////////////////// User Action //////////////
 
     store.subscribe("match-selection", renderInitailLeagueMatches)
+    store.subscribe("match-selected", scoreboardHomeTeamName)
+    store.subscribe ("match-selected", scoreboardHomeAwayName)
+    store.subscribe("match-selected", scoreboardMatchScore)
+    store.subscribe("match-selected", scoreboardTime)
+    store.subscribe("match-selected", scoreboardLeagueName)
+    store.subscribe("match-selected", scoreboardLastFiveHomeCode)
+    store.subscribe("match-selected", scoreboardLastFiveAwayCode)
+    store.subscribe("match-selected", scoreboardLastFiveHomeRecord)
+    store.subscribe("match-selected", scoreboardLastFiveAwayRecord)
+    store.subscribe("table-selected", updateLeagueTable)
+
 
     // Register league selector observer.
 

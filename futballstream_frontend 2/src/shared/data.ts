@@ -12,7 +12,38 @@ interface InternalLeague {
     color: string;
 }
 
+export function findMatchFixture(
+    action: StoreAction,
+    state: FutballStore
+): Match | undefined {
 
+    if (
+        action.type !== "select-match" &&
+        action.type !== "table-selector"
+    ) return;
+
+    return state.leagues
+        .flatMap(item => item.todayMatches)
+        .find(m => m.fixtureId === action.fixtureId);
+}
+
+
+export function findLeagueFromFixture(
+    action: StoreAction,
+    state: FutballStore
+): League | undefined {
+
+    if (
+        action.type !== "select-match" &&
+        action.type !== "table-selector"
+    ) return;
+
+    return state.leagues.find(item =>
+        item.todayMatches.some(
+            m => m.fixtureId === action.fixtureId
+        )
+    );
+}
 
 export const data: InternalLeague[] = InternalData.leagues as InternalLeague[];
 

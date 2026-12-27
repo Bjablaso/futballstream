@@ -250,6 +250,7 @@
     position: relative;
     left: -12px;
     cursor: pointer;
+    margin-left: 12px;
 
 
 }
@@ -272,6 +273,7 @@
     border-radius: 0 12px 12px 0;
     align-items: center;
 
+
 }
 .line-up{
     display: grid;
@@ -281,6 +283,7 @@
     min-height: 70%;
     grid-template-rows: 8% 11% 73% 8%;
     padding: 3px;
+    margin: 6px;
 }
 .line-up-header{
     display: flex;
@@ -337,9 +340,10 @@
     display: grid;
     border-radius: 12px;
     width: 100%;
-    min-height: 70%;
+    height: 600px;
     grid-template-rows: 10% 86% 4%;
-    padding: 3px;
+    padding: 10px;
+    margin: 6px;
 }
 .league-table-header{
     display: flex;
@@ -351,7 +355,8 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-auto-rows: 40px;
-    border: 1px solid red;
+    height: 100%;
+    width: 100%;
 }
 
 .league-table-row {
@@ -615,6 +620,10 @@
     border-radius: 12px;
     background-color: red;
 }
+.game_result_record{
+    background-color: orange;
+    opacity: .6;
+}
 .league-selector-item-five{
     align-items: center;
     gap: 16px;
@@ -747,4 +756,12 @@
     border-radius: 10px;
     font-weight: 700;
     white-space: nowrap;
+}
+
+.table-row-match-team{
+    background-color: color-mix(
+            in srgb,
+            var(--accent) 60%,
+            transparent
+    );
 }

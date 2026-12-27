@@ -1,5 +1,6 @@
 import InternalData from "../data/leagues.json";
-import {FutballStore} from "./types.ts";
+import {FutballStore, League, Match, StoreAction} from "./types.ts";
+import {store} from "../store/store.ts";
 
 interface InternalLeague {
     id: string;

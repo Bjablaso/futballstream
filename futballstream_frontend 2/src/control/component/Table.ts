@@ -108,18 +108,18 @@ function tableSlicer(table: Team[], homeTeamName: string | null, awayTeamName: s
 
     const MAX_NUMBER_OF_TEAM = table.length
     const FIRST_HALFS = Math.ceil(MAX_NUMBER_OF_TEAM/2)
-    if(getLeagueTableCapacity() <= 0) return [];
     const CAPACITY = getLeagueTableCapacity();
+    if (CAPACITY <= 0) return [];
 
 
 
-    let endingMax: number = 0
-    let slicedTable: Team[] = []
+
+    let slicedTable: Team[]
 
     if (starting < FIRST_HALFS && ending < FIRST_HALFS) {
         slicedTable =  table.slice(0, CAPACITY)
 
-    }else if ( starting > FIRST_HALFS && ending < FIRST_HALFS) {
+    }else if (starting >= FIRST_HALFS && ending >= FIRST_HALFS) {
         slicedTable =  table.slice(-CAPACITY)
     }else{
         const windowSize = Math.floor(CAPACITY / 2);
@@ -134,17 +134,16 @@ function tableSlicer(table: Team[], homeTeamName: string | null, awayTeamName: s
             secondLeftBoundry,
             secondRightBoundry + 1
         );
-
-        const slicedTable = [...new Set([...firstWindow, ...secondWindow])];
+        slicedTable = [...new Set([...firstWindow, ...secondWindow])];
     }
 
 
-    if(endingMax === 0) return [];
 
 
 
-
-    return [... new Set([...slicedTable, table[maxPosition] ])].sort((a, b) => a.tablePosition - b.tablePosition);
+    return slicedTable.sort(
+        (a, b) => a.tablePosition - b.tablePosition
+    );
 }
 
 
@@ -157,7 +156,6 @@ function getLeagueTableCapacity(): number {
     console.log(rowHight);
     console.log(containerHeight);
     if(!rowHight || !containerHeight) return 0;
-
 
     return  Math.floor(container.clientHeight / row.clientHeight) -1;
 }

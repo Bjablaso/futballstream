@@ -3,6 +3,7 @@ import {selectNotificationStrategy} from "../../shared/notificationStrategies.ts
 import {StoreAction} from "../../shared/types.ts";
 import {data} from "../../shared/data.ts";
 import {store} from "../../store/store.ts";
+import settingData from '../../data/setting.json'
 
 /**
  * Registers user interactions for league selection.
@@ -40,6 +41,7 @@ export function registureMatchSelection(): void {
     const container = document.querySelector(
         ".widget-match-selector-body"
     );
+    const set_up = document.querySelector<HTMLDialogElement>("#setup")
 
     if (!container) return;
 
@@ -55,6 +57,73 @@ export function registureMatchSelection(): void {
         // Retrieve the fixture ID.
         const id = element.id;
 
+
+
+
+        const action: StoreAction = {
+            type: "select-match",
+            fixtureId: id
+        }
+        const action_two: StoreAction = {
+            type: "set-selected-match",
+            fixtureId: id
+        }
+
+
+
+
+        store.dispatch(action);
+        store.dispatch(action_two);
+
         console.log("match id is:", id);
+        if (!set_up) return;
+        set_up?.close();
+
+        settingData.widgetItemList.forEach(item=>{
+            const element = document.getElementById(item);
+            element?.classList.toggle("hidden-content")
+        })
+
+
+
+        const eye_open = document.querySelector("#eye-open")
+        const eye_close = document.querySelector("#eye-close")
+        if (!eye_close) return;
+        if(!eye_open) return;
+        eye_open?.classList.toggle("hidden-content")
+        eye_close?.classList.toggle("hidden-content")
+    });
+}
+
+
+
+export function registerTableSelection(): void {
+
+    console.log("1. Registering table selection");
+
+    const tableLable = document.querySelector(".league-table-box");
+
+    console.log("2. Table element:", tableLable);
+
+    if (!tableLable) return;
+
+    tableLable.addEventListener("click", () => {
+
+        console.log("3. Table clicked");
+
+        const id = store.getState().selectFixtureID;
+
+        console.log("4. Stored fixture ID:", id);
+
+        if (!id) return;
+
+        const action: StoreAction = {
+            type: "table-selector",
+            fixtureId: id
+        };
+
+        console.log("5. Dispatching:", action);
+
+        store.dispatch(action);
     });
 }

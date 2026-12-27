@@ -178,19 +178,16 @@ export class Store {
      */
     private notify(action: StoreAction): void {
 
-        // Select the appropriate notification strategy.
-        // Execute the strategy using the action and current state.
-        const strategy = selectNotificationStrategy(action)
-        strategy(action, this.state)
+        const strategy = selectNotificationStrategy(action);
 
-        // Retrieve the affected subscription groups.
-        const notificationStrategy = selectNotificationStrategy(action)
-        const strategySubType = notificationStrategy(action, this.state)
+        if (!strategy) return;
 
-        for (let types of strategySubType) {
-            this.listeners.get(types)?.forEach((item)=>{
-                item(this.state, action)
-            })
+        const strategySubType = strategy(action, this.state);
+
+        for (const type of strategySubType) {
+            this.listeners.get(type)?.forEach(listener => {
+                listener(this.state, action);
+            });
         }
     }
 

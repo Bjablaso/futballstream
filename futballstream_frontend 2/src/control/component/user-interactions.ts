@@ -79,19 +79,23 @@ export function registureMatchSelection(): void {
         if (!set_up) return;
         set_up?.close();
 
-        settingData.widgetItemList.forEach(item=>{
-            const element = document.getElementById(item);
-            element?.classList.toggle("hidden-content")
-        })
+        toggleOverlayVisibility()
 
-
-
-        const eye_open = document.querySelector("#eye-open")
-        const eye_close = document.querySelector("#eye-close")
-        if (!eye_close) return;
-        if(!eye_open) return;
-        eye_open?.classList.toggle("hidden-content")
-        eye_close?.classList.toggle("hidden-content")
+        // settingData.widgetItemList.forEach(item=>{
+        //     const element = document.getElementById(item);
+        //     element?.classList.toggle("hidden-content")
+        // })
+        //
+        //
+        //
+        // const eye_open = document.querySelector("#eye-open")
+        // const eye_close = document.querySelector("#eye-close")
+        //
+        // if (!eye_close) return;
+        // if(!eye_open) return;
+        //
+        // eye_open?.classList.toggle("hidden-content")
+        // eye_close?.classList.toggle("hidden-content")
     });
 }
 
@@ -108,6 +112,7 @@ export function registerTableSelection(): void {
     if (!tableLable) return;
 
     tableLable.addEventListener("click", () => {
+        console.log("HTML TABLE CLICKED");
 
         console.log("3. Table clicked");
 
@@ -126,4 +131,112 @@ export function registerTableSelection(): void {
 
         store.dispatch(action);
     });
+}
+
+export function registureLineupSelection(): void {
+
+    const container = document.getElementById("#line-up-text")
+    const homeTeam = document.getElementById("home-team-lineup")
+    const awayTeam = document.getElementById("away-team-lineup")
+    const formation = document.getElementById("line-up-formation");
+
+
+    if (!container || !homeTeam || !awayTeam) return;
+
+    container?.addEventListener("click", () => {
+        console.log("User Click Line UP");
+
+        const state = store.getState();
+        const id = state.selectFixtureID;
+
+        if (!id) return;
+
+
+
+        const action: StoreAction = {
+            type: "select-lineup",
+            fixtureId: id
+        }
+        store.dispatch(action);
+
+
+    })
+
+    awayTeam?.addEventListener("click", () => {
+
+        if(homeTeam.classList.contains("lineup-selector")) {
+            homeTeam.classList.remove("lineup-selector");
+            awayTeam.classList.toggle("lineup-selector");
+        }
+        const id = store.getState().selectFixtureID;
+
+        if (!id) return;
+
+        // @ts-ignore
+        const action: StoreAction = {
+            type: "lineup-selected-away",
+            fixtureId: id
+        }
+
+        store.dispatch(action);
+
+
+    })
+
+    homeTeam?.addEventListener("click", () => {
+        if(awayTeam.classList.contains("lineup-selector")){
+            awayTeam?.classList.remove("lineup-selector")
+            homeTeam?.classList.toggle("lineup-selector")
+        } // else do nothing
+
+
+        const id = store.getState().selectFixtureID;
+        if (!id) return;
+
+        // @ts-ignore
+        const action: StoreAction = {
+            type: "lineup-selected-home",
+            fixtureId: id
+        }
+
+        store.dispatch(action);
+
+    })
+
+
+}
+
+
+export function registerWidgetMatchChange(): void {
+    const button = document.getElementById("widget-change-match")
+    const widget_control_box = document.querySelector(".widget-control-container")
+    button?.addEventListener("click", () => {
+        const id = store.getState().selectFixtureID;
+        if (!id) return;
+        const action: StoreAction = {
+            type: "open-match-selection",
+        }
+
+        widget_control_box?.classList.toggle("hidden-content");
+        store.dispatch(action);
+
+
+    })
+}
+
+
+
+
+export function toggleOverlayVisibility(): void {
+
+    settingData.widgetItemList.forEach(item => {
+        const element = document.getElementById(item);
+        element?.classList.toggle("hidden-content");
+    });
+
+    const eye_open = document.querySelector("#eye-open");
+    const eye_close = document.querySelector("#eye-close");
+
+    eye_open?.classList.toggle("hidden-content");
+    eye_close?.classList.toggle("hidden-content");
 }

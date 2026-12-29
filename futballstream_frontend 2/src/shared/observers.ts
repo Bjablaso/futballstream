@@ -5,18 +5,20 @@ import {
     renderMatchSelection,
     updateMatchItem,
     updateMatchScore,
-    updateMatchStatus,
+    updateMatchStatus, updateWidgetMatchInformation,
 } from "../control/component/MatchItems.ts";
 import {store} from "../store/store.ts";
 import { findLeagueFromFixture, findMatchFixture} from "./data.ts";
 import {
-    updateLastFiveMatchRecord,
+    updateLastFiveMatchRecord, updateLastFiveTeamCode,
     updateLeagueName, updateMatchClock,
     updateScoreBoardHomeAwayName,
     updateScoreBoardHomeTeamName,
     updateScoreBoardMatchScore
 } from "../control/component/ScoreboardItem.ts";
 import {updateTableItem} from "../control/component/Table.ts";
+import {updateAwayLineup, updateHomeLineup, updateLineupOptions} from "../control/component/LineUpPitchGrid..ts";
+import {openMatchSelection} from "../control/component/setUp.ts";
 
 /**
  * ============================================================
@@ -145,18 +147,35 @@ function scoreboardLeagueName(
     if (!league) return console.log("No league found.");
     updateLeagueName(league.code);
 }
-function scoreboardLastFiveHomeCode(
-    state: FutballStore,
-    action: StoreAction,
-): void{
 
-}
-function scoreboardLastFiveAwayCode(
+export function scoreboardLastFiveHomeCode(
     state: FutballStore,
-    action: StoreAction,
-): void{
+    action: StoreAction
+): void {
 
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return;
+
+    updateLastFiveTeamCode(
+        fixture.home.teamInfo.code,
+        "#home-team"
+    );
 }
+
+export function scoreboardLastFiveAwayCode(
+    state: FutballStore,
+    action: StoreAction
+): void {
+
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return;
+
+    updateLastFiveTeamCode(
+        fixture.away.teamInfo.code,
+        "#away-team"
+    );
+}
+
 function scoreboardLastFiveHomeRecord(
     state: FutballStore,
     action: StoreAction,
@@ -199,7 +218,52 @@ export function updateLeagueTable(
 }
 
 
+export function teamLineUp( state: FutballStore,
+                            action: StoreAction){
 
+}
+
+export function selectLineUpOption(state: FutballStore, action: StoreAction){
+    if (action.type !== "select-lineup") return;
+
+    const fixture = findMatchFixture(action, state);
+    if (!fixture) return
+
+    updateLineupOptions(fixture)
+}
+export function selectHomelineUp(
+    state: FutballStore,
+    action: StoreAction
+): void {
+    const fixture = findMatchFixture(action, state);
+
+    if (!fixture) return;
+
+    updateHomeLineup(fixture.home);
+}
+
+export function selectAwaylineUp(
+    state: FutballStore,
+    action: StoreAction
+): void {
+    const fixture = findMatchFixture(action, state);
+
+    if (!fixture) return;
+
+    updateAwayLineup(fixture.away);
+}
+
+
+export function selectWidgetMatchInformation(
+    state: FutballStore,
+    action: StoreAction
+){
+    const league = findLeagueFromFixture(action, state);
+    const fixture = findMatchFixture(action, state);
+    if (!fixture || !league) return
+
+    updateWidgetMatchInformation(fixture, league);
+}
 
 export function updateLeagueSelector(
     state: Match
@@ -296,8 +360,14 @@ export function registerObservers(): void {
     store.subscribe("match-selected", scoreboardLastFiveAwayCode)
     store.subscribe("match-selected", scoreboardLastFiveHomeRecord)
     store.subscribe("match-selected", scoreboardLastFiveAwayRecord)
+    store.subscribe("match-selected", selectWidgetMatchInformation)
     store.subscribe("table-selected", updateLeagueTable)
+    store.subscribe("lineup-option", selectLineUpOption)
+    store.subscribe("lineup-home", selectHomelineUp)
+    store.subscribe("lineup-away", selectAwaylineUp)
+    store.subscribe("open-match", openMatchSelection);
 
+    // select-lineup
 
     // Register league selector observer.
 

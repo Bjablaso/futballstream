@@ -62,10 +62,6 @@ const leagueSelectionStrategy: NotificationStrategy = (
 ):SubscriptionType[] => {
     switch (action.type){
         case "select-league":
-            // const availableLeague = state.leagues
-            // const league = state.leagues.find(league =>
-            //     action.leagueId.some(dataId => dataId === String(league.id))
-            // );
             return [
                 "match-selection"
             ]
@@ -91,6 +87,8 @@ const matchSelectionStrategy: NotificationStrategy = (
             return [
                 "match-selected",
             ]
+
+
     }
 
     // Identify all components dependent on the selected match.
@@ -115,6 +113,21 @@ const leagueTableStrategy: NotificationStrategy = (
 
     return [];
 };
+
+const leaguelineUpStrategy: NotificationStrategy = (
+    action,
+    state
+)=> {
+    console.log("Lineup action:", action.type);
+    switch (action.type){
+        case "select-lineup":
+            return [
+                "lineup-option",
+                "lineup-home"
+            ]
+    }
+    return [];
+}
 
 
 /**
@@ -228,7 +241,7 @@ const delayedStrategy: NotificationStrategy = (
 export function selectNotificationStrategy(
     action: StoreAction
 ): NotificationStrategy {
-
+    console.log("clicked home team:", action.type);
     switch (action.type) {
         case "select-league":
             return leagueSelectionStrategy;
@@ -238,6 +251,16 @@ export function selectNotificationStrategy(
             return matchSelectionStrategy;
         case "table-selector":
             return leagueTableStrategy;
+        case "select-lineup":
+            return leaguelineUpStrategy
+        case "open-match-selection":
+            return () => ["open-match"];
+        case "lineup-selected-home":
+            return () => ["lineup-home"]
+        case "lineup-selected-away":
+            return() => ["lineup-away"]
+
+
         default:
             return () => []
 

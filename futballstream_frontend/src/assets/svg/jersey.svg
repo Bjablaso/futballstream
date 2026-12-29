@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="jersey" viewBox="22 70 430 474" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block" role="img">
+  <title class="jersey-label">Player 10</title>
+  <path class="jersey-body" fill="#fff" stroke="#15191e"
+        style="fill:var(--jersey-color,#fff);stroke:var(--jersey-outline,#15191e)" stroke-width="5" stroke-linejoin="round"
+    d="M237 82 C201 82 184 65 176 91 C172 104 100 117 83 141 C71 158 56 220 28 282 Q41 317 107 314 C113 314 116 291 119 296 C130 377 117 465 116 511 C165 548 309 548 358 511 C357 465 344 377 355 296 C358 291 361 314 367 314 Q433 317 446 282 C418 220 403 158 391 141 C374 117 302 104 298 91 C290 65 273 82 237 82 Z"/>
+  <g class="jersey-number-box">
+    <rect class="jersey-number-background"
+          x="132" y="184" width="210"
+          height="224" rx="18"
+          fill="none"
+          style="fill:var(--number-background,none)"/>
+    <text class="jersey-number" x="237" y="296"
+          text-anchor="middle" dy=".35em"
+          font-family="Arial, sans-serif"
+          font-weight="900" font-size="160"
+          fill="#181c22" style="fill:var(--number-color,#181c22);font-variant-numeric:tabular-nums">
+      10</text>
+  </g>
+</svg>

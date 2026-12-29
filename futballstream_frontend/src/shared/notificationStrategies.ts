@@ -1,7 +1,8 @@
 import type {
     NotificationStrategy,
-    StoreAction
+    StoreAction, SubscriptionType
 } from "../shared/types";
+
 
 /**
  * ============================================================
@@ -32,6 +33,15 @@ import type {
 /**
  * Notify all relevant components during initialization.
  */
+// export type SubscriptionType =
+//     | "league-selector"
+//     | "match-selector"
+//     | "scoreboard"
+//     | "clock"
+//     | "lineup"
+//     | "league-table"
+//     | "alert";
+
 const initialLoadStrategy: NotificationStrategy = (
     action,
     state
@@ -49,7 +59,15 @@ const initialLoadStrategy: NotificationStrategy = (
 const leagueSelectionStrategy: NotificationStrategy = (
     action,
     state
-) => {
+):SubscriptionType[] => {
+    switch (action.type){
+        case "select-league":
+            return [
+                "match-selection"
+            ]
+
+    }
+
 
     // Identify subscribers dependent on the selected league.
 
@@ -63,12 +81,53 @@ const leagueSelectionStrategy: NotificationStrategy = (
 const matchSelectionStrategy: NotificationStrategy = (
     action,
     state
-) => {
+): SubscriptionType[] => {
+    switch (action.type) {
+        case "select-match":
+            return [
+                "match-selected",
+            ]
+
+
+    }
 
     // Identify all components dependent on the selected match.
 
     return [];
 };
+
+/**
+ * Handle incoming league standings.
+ */
+const leagueTableStrategy: NotificationStrategy = (
+    action,
+    state
+) => {
+    switch (action.type){
+        case "table-selector":
+            return [
+                "table-selected"
+            ]
+    }
+    // Identify league table subscribers.
+
+    return [];
+};
+
+const leaguelineUpStrategy: NotificationStrategy = (
+    action,
+    state
+)=> {
+    console.log("Lineup action:", action.type);
+    switch (action.type){
+        case "select-lineup":
+            return [
+                "lineup-option",
+                "lineup-home"
+            ]
+    }
+    return [];
+}
 
 
 /**
@@ -104,7 +163,7 @@ const matchStatusStrategy: NotificationStrategy = (
 /**
  * Handle incoming lineup information.
  */
-const lineupStrategy: NotificationStrategy = (
+export const lineupStrategy: NotificationStrategy = (
     action,
     state
 ) => {
@@ -117,18 +176,7 @@ const lineupStrategy: NotificationStrategy = (
 };
 
 
-/**
- * Handle incoming league standings.
- */
-const leagueTableStrategy: NotificationStrategy = (
-    action,
-    state
-) => {
 
-    // Identify league table subscribers.
-
-    return [];
-};
 
 
 /**
@@ -193,12 +241,28 @@ const delayedStrategy: NotificationStrategy = (
 export function selectNotificationStrategy(
     action: StoreAction
 ): NotificationStrategy {
+    console.log("clicked home team:", action.type);
+    switch (action.type) {
+        case "select-league":
+            return leagueSelectionStrategy;
+        case "initial-load":
+            return initialLoadStrategy;
+        case "select-match":
+            return matchSelectionStrategy;
+        case "table-selector":
+            return leagueTableStrategy;
+        case "select-lineup":
+            return leaguelineUpStrategy
+        case "open-match-selection":
+            return () => ["open-match"];
+        case "lineup-selected-home":
+            return () => ["lineup-home"]
+        case "lineup-selected-away":
+            return() => ["lineup-away"]
 
-    // Inspect the action type.
 
-    // Select and return the corresponding strategy function.
+        default:
+            return () => []
 
-    // Do not execute the strategy here.
-
-    return () => [];
+    }
 }

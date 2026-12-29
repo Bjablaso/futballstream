@@ -46,7 +46,7 @@ export interface TeamInfo {
     code: string | null;
     name: string | null;
     logoUrl: string | null;
-    color: string | null;
+    color: string ;
 }
 
 export type GameResult = "W" | "L" | "D";
@@ -55,20 +55,12 @@ export type ResultColor = "#C6F24E" | "#E5484D" | "#4A525D";
 
 export interface Team {
     teamInfo: TeamInfo;
-
-    // scores: number | null;
-    // Moved to Match.score to prevent duplicate score information.
-
-    // formation: string | null;
-    // Moved to Lineup because formations can change between matches.
-
-    // gamePlayed: number | 0;
-    // The number type already includes zero.
-
     gamePlayed: number;
     goalDifference: number;
     pointAccumulated: number;
+    tablePosition: number;
     lastFiveGames: GameResult[];
+    teamFormation: string;
 }
 
 
@@ -84,15 +76,7 @@ export interface League {
     country: string;
     type: string;
     color: string;
-
-    // todayMatch: Match[];
-    // Renamed to represent a collection of matches.
-
     todayMatches: Match[];
-
-    // leaguesTable: Team[];
-    // Renamed because one league contains one standings table.
-
     leagueTable: Team[];
 }
 
@@ -129,29 +113,22 @@ export type MatchStatus =
     | "SUSP"; // Suspended
 
 export interface Match {
-    fixtureId: number;
+    fixtureId: string;
     kickoffUtc: string;
     status: MatchStatus;
-
     // Current elapsed match time in minutes.
     elapsed: number | null;
-
     home: Team;
     away: Team;
-
     // score: { home: number; away: number };
     // Reuse the existing Score interface.
-
     score: Score;
-
     // Starting lineups may be unavailable before kickoff.
-
     homeLineup: Lineup | null;
     awayLineup: Lineup | null;
-
     // Collection of events associated with this match.
-
     events: MatchEvent[];
+    minutes: string | null;
 }
 
 
@@ -229,32 +206,20 @@ export interface FutballStore {
     // Available leagues and their associated football data.
 
     leagues: League[];
-
     /* ---------------- Streamer Selections ---------------- */
-
     // References League.internalId
     selectedLeagueId: string | null;
-
+    selectFixtureID: string | null;
     // References Match.fixtureId
-    selectedMatchId: number | null;
-
 
     /* ---------------- Match Alerts ----------------------- */
-
     // alert: MatchEventAlert;
     // Allow null when there is no active alert.
-
     alert: MatchEventAlert | null;
-
-
     /* ---------------- Result Colors ---------------------- */
-
     // resultColor: ResultColor;
     // Moved outside the store into static resultColors configuration.
-
-
     /* ---------------- Application Status ----------------- */
-
     loading: boolean;
 
     error: string | null;
@@ -269,16 +234,16 @@ export const emptyTeam = (): Team => ({
         code: null,
         name: null,
         logoUrl: null,
-        color: null
+        color: "",
     },
-
     // formation: '', // Moved to Lineup
     // scores: null,  // Moved to Match.score
-
+    tablePosition: 0,
     gamePlayed: 0,
     goalDifference: 0,
     pointAccumulated: 0,
-    lastFiveGames: []
+    lastFiveGames: [],
+    teamFormation: "",
 });
 
 export type WidgetName =
@@ -301,63 +266,22 @@ export type MatchEventType =
  * can push to the application.
  */
 export type ServerMessage =
-
-// Widget layout is managed separately.
-// | {
-//     type: "layout";
-//     widgets: Record<WidgetName, WidgetLayout>;
-//     overlayVisible: boolean;
-// }
-
-// Populate today's available matches.
-    | { type: "matches";  leagueId: number; matches: Match[]; }
-
-    // Populate or replace a complete match.
+    { type: "matches";  leagueId: number; matches: Match[]; }
     | { type: "match";  leagueId: number; match: Match; }
-
     // Update the current match score.
     | { type: "score"; fixtureId: number; score: Score; elapsed: number | null; status: MatchStatus; }
-
     // Update the match clock and status.
-    | {
-    type: "match-status";
-    fixtureId: number;
-    elapsed: number | null;
-    status: MatchStatus;
-}
-
+    | { type: "match-status"; fixtureId: number; elapsed: number | null; status: MatchStatus; }
     // Update team lineups.
-    | {
-    type: "lineup";
-    fixtureId: number;
-    homeLineup: Lineup | null;
-    awayLineup: Lineup | null;
-}
-
+    | { type: "lineup"; fixtureId: number; homeLineup: Lineup | null; awayLineup: Lineup | null; }
     // Update league standings.
-    | {
-    type: "league-table";
-    leagueId: number;
-    leagueTable: Team[];
-}
-
+    | { type: "league-table"; leagueId: number; leagueTable: Team[]; }
     // Register an event in match history.
-    | {
-    type: "event";
-    event: MatchEvent;
-}
-
+    | { type: "event"; event: MatchEvent; }
     // Display an incoming event notification.
-    | {
-    type: "alert";
-    alert: MatchEventAlert;
-}
-
+    | { type: "alert"; alert: MatchEventAlert; }
     // Notify the application of delayed live data.
-    | {
-    type: "delayed";
-    fixtureId: number;
-};
+    | { type: "delayed"; fixtureId: number; };
 
 
 /* ============================================================
@@ -370,19 +294,32 @@ export type ServerMessage =
  */
 export type SubscriptionType =
     | "league-selector"
-    | "match-selector"
+    | "match-selection"
+    | "match-selected"
+    | "table-selected"
+    | "open-match"
+    | "lineup-option"
     | "scoreboard"
     | "clock"
-    | "lineup"
+    | "lineup-home"
+    | "lineup-away"
     | "league-table"
-    | "alert";
+    | "alert"
+    | "score"
+    | "time"
+    | "match";
 
 
 /**
  * Represents a callback function registered by a component
  * to receive updated application information.
  */
-export type Listener = (state: FutballStore) => void;
+
+export type stateType = FutballStore | League | MatchEventAlert
+// export type Listener<T extends stateType = FutballStore> = (state: T) => void;
+export type Listener<T extends stateType> =
+    (state: T,
+     action: StoreAction) => void;
 
 
 /**
@@ -400,9 +337,39 @@ export type ClientAction =
 }
     | {
     type: "select-match";
-    fixtureId: number;
-};
+    fixtureId: string;
+}
+|{
+    type: "table-selector";
+    fixtureId: string;
+}
+|{
+    type: "set-selected-match";
+    fixtureId: string;
+}
+|{
+   type: "select-lineup"
+    fixtureId: string;
+}
+|
+{
+    type: "lineup-selected-away";
+    fixtureId: string;
+}
+|{
+        type: "lineup-selected-home";
+        fixtureId: string;
+}
+|{
+    type: "open-match-selection"
+}
+// | {
+//     type: "select-another-match";
+//     fixtureId: string;
+// }
 
+
+//type: "select-team-lineup"
 
 /**
  * Combines incoming backend messages and actions

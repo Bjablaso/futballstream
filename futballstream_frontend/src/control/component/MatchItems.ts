@@ -495,3 +495,17 @@ export function renderMatchSelection(
         reusableRows[i].row.remove();
     }
 }
+
+export function updateWidgetMatchInformation(
+    match: Match,
+    league: League
+): void {
+
+    const homeTeam = document.getElementById("widget-home-team-name");
+    const awayTeam = document.getElementById("widget-home-away-name");
+    const leagueName = document.getElementById("widget-league-name");
+
+    if (homeTeam) homeTeam.textContent = match.home.teamInfo.name;
+    if (awayTeam) awayTeam.textContent = match.away.teamInfo.name;
+    if (leagueName) leagueName.textContent = league.name;
+}

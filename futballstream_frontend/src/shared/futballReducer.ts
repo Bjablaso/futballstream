@@ -40,19 +40,14 @@ export function footballReducer(
             // Populate the store with available leagues.
             return state;
 
-        case "select-league":
-            // Update the selected league.
-            // Clear any previous match selection.
-            return state;
+        // case "select-league":
+        //     // Update the selected league.
+        //     // Clear any previous match selection.
+        //     return state;
 
         case "matches":
             // Locate the corresponding league.
             // Populate its collection of today's matches.
-            return state;
-
-        case "select-match":
-            // Update the selected match ID.
-            // Clear previous match-specific alerts.
             return state;
 
         case "match":
@@ -89,6 +84,12 @@ export function footballReducer(
         case "delayed":
             // Update the live data delay indicator.
             return state;
+        case "select-match" :
+
+            return{
+                ...state,
+                selectFixtureID: action.fixtureId
+            }
 
         default:
             return state;

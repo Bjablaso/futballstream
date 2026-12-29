@@ -23,13 +23,14 @@
     --draw-color: #575759;
     --bluish-black: #8f96ae;
 
+
 }
 
 .some_control_one,
 .some_control_two{
     display: flex;
     width: 100%;
-   height: 100%;
+    height: 100%;
     align-items: center;
     /*justify-content: end;*/
 }
@@ -250,6 +251,7 @@
     position: relative;
     left: -12px;
     cursor: pointer;
+    margin-left: 12px;
 
 
 }
@@ -272,15 +274,16 @@
     border-radius: 0 12px 12px 0;
     align-items: center;
 
+
 }
 .line-up{
     display: grid;
     border-radius: 12px;
-    border: 1px solid red;
-    width: 100%;
-    min-height: 70%;
+    width: 73%;
+    min-height: 80%;
     grid-template-rows: 8% 11% 73% 8%;
     padding: 3px;
+    margin: 6px;
 }
 .line-up-header{
     display: flex;
@@ -305,17 +308,99 @@
     align-items: center;
     justify-content: center;
 }
+.lineup-selector{
+    background-color: var(--accent);
+    color: var(--text-black);
+}
 .line-up-team-box-one-border{
     border-radius:12px 0 0 12px;
 }
 .line-up-team-box-two-border{
     border-radius: 0 12px  12px 0;
 }
-.line-up-main{
-    border: 1px solid red;
-    border-radius: 12px 12px 12px 12px;
+
+.line-up-main {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    border-radius: 12px;
+}
+
+.line-up-pitch {
+    position: absolute;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    inset: 0;
+
+    background-image: url("../../public/pitch.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: rotate(90deg) scaleX(1.3) scaleY(1.5);
+}
+
+
+.formation-container {
+    --rows: 4;
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    grid-template-rows: repeat(var(--rows), 1fr);
+  transform: translateX(12%) translateY(4%);
+   /*// place-items: center;*/
+
+    width: 80%;
+    height: 93%;
+    box-sizing: border-box;
+
+    z-index: 2;
+    overflow: hidden;
 
 }
+.formation-row{
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-evenly;
+
+}
+
+.formation-row > .outer-player {
+    transform: translateY(-35%);
+}
+.formation-row > .all-players{
+    position: relative;
+    bottom: -18%;
+    /*transform: translateY(10%);*/
+}
+/*.jersey svg{*/
+
+/*}*/
+
+/*.formation-container {*/
+/*    --rows: 4;*/
+
+
+/*    display: grid;*/
+/*    grid-template-rows: repeat(var(--rows), 1fr);*/
+/*    width: 100%;*/
+/*    height: 100%;*/
+/*    box-sizing: border-box;*/
+/*    justify-items: center;*/
+/*    align-items: center;*/
+
+/*    border: 1px solid red;*/
+
+/*    z-index: 2;*/
+/*}*/
+
+
+
 .line-up-bottom{
     padding: 6px;
 }
@@ -337,9 +422,10 @@
     display: grid;
     border-radius: 12px;
     width: 100%;
-    min-height: 70%;
+    height: 75%;
     grid-template-rows: 10% 86% 4%;
-    padding: 3px;
+    padding: 10px;
+    margin: 6px;
 }
 .league-table-header{
     display: flex;
@@ -351,7 +437,8 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-auto-rows: 40px;
-    border: 1px solid red;
+    height: 100%;
+    width: 100%;
 }
 
 .league-table-row {
@@ -558,7 +645,8 @@
     width: 100%;
     height: auto;
     gap: 16px;
-    box-sizing: border-box;
+
+    border: 1px solid red;
 }
 .league-selector-item-select-item {
     display: flex;
@@ -613,6 +701,10 @@
     height: 8px;
     border-radius: 12px;
     background-color: red;
+}
+.game_result_record{
+    background-color: orange;
+    opacity: .6;
 }
 .league-selector-item-five{
     align-items: center;
@@ -747,3 +839,15 @@
     font-weight: 700;
     white-space: nowrap;
 }
+
+.table-row-match-team{
+    background-color: color-mix(
+            in srgb,
+            var(--accent) 60%,
+            transparent
+    );
+}
+
+
+/* Here*/
+

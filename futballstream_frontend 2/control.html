@@ -111,12 +111,12 @@
                             Match on this Stream
                         </div>
                         <div class="font-xs font-text-white">
-                            <span> Team 1</span> VS <span> Team 2</span>
+                            <span id ="widget-home-team-name"> </span> VS <span id="widget-home-away-name"> </span>
                         </div>
-                        <div class="font-text-white font-2xs font-text-lightgray"> League name</div>
+                        <div class="font-text-white font-2xs font-text-lightgray" id="widget-league-name"> League name</div>
 
                         <div class="font-2xs font-text-white hoverable
-                        widget-change-match-stream-button"> Stream Another Match</div>
+                        widget-change-match-stream-button" id="widget-change-match"> Stream Another Match</div>
                     </div>
                     <div class="widget-control bg-bluish-black ">
                         <!-- Live Scoreboard -->
@@ -140,12 +140,7 @@
                             <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-league-table"></div>
                         </div>
 
-                        <!--                        &lt;!&ndash; Event Alerts &ndash;&gt;-->
-                        <!--                        <div class="widget-control-item" id="widget-event-alerts">-->
-                        <!--                            <div class="widget-control-item-title font-text-white">Event alerts</div>-->
-                        <!--                            <div class="widget-control-item-description font-text-lightgray font-2xs">Top · goals, cards, subs</div>-->
-                        <!--                            <div class="widget-control-item-toggle hoverable bg-lime-green" id="toggle-event-alerts"></div>-->
-                        <!--                        </div>-->
+
 
                     </div>
                 </div>
@@ -165,19 +160,24 @@
     <div class="MainContainer font-2xs">
         <div class="MainContainerLeft">
             <div class="some_control_one hidden-content"  id="line-up">
-                <div class="line-up-box bg-panel-black hoverable">
+                <div class="line-up-box bg-panel-black hoverable" id="#line-up-text">
                     <span class="font-text-white line-up-text  "> LINEUP</span>
                 </div>
                 <div class="line-up hide-line-up bg-panel-black font-2xs">
                     <div class="line-up-header ">
                         <span class="font-text-lightgray "> LINEUP</span>
-                        <span class="font-text-lime-green " style="font-weight: bold"> 4-3-3 </span>
+                        <span class="font-text-lime-green " style="font-weight: bold" id="line-up-formation"> </span>
                     </div>
                     <div class="line-up-team-box font-text-white">
-                        <div class="line-up-team line-up-team-box-one-border bg-draw"> ARS</div>
-                        <div class="line-up-team line-up-team-box-two-border bg-draw">CHE</div>
+                        <div class="line-up-team line-up-team-box-one-border bg-draw lineup-selector " id="home-team-lineup"> </div>
+                        <div class="line-up-team line-up-team-box-two-border bg-draw" id="away-team-lineup"> </div>
                     </div>
-                    <div class="line-up-main"> Header </div>
+                    <div class="line-up-main">
+                        <div class="line-up-pitch"></div>
+                        <div class="formation-container">
+
+                        </div>
+                    </div>
                     <div class="line-up-bottom font-text-lightgray"> team - startingXl </div>
                 </div>
             </div>
@@ -316,8 +316,8 @@
                       UI components throughout the application.
                 -->
 
-                <div class="team-result" id="home-team">
-                    <div> ARS </div>
+                <div class="team-result" >
+                    <div id="home-team">  </div>
                     <ul class="match-resultli" id="home-team-result">
 <!--                        <li class="resultli bg-win font-text-black">W</li>-->
 <!--                        <li class="resultli bg-win font-text-black">W</li>-->
@@ -327,8 +327,8 @@
                     </ul>
 
                 </div>
-                <div class="team-result" id="away-team">
-                    <div>CHE </div>
+                <div class="team-result" >
+                    <div id="away-team"> </div>
                     <ul class="match-resultli" id="away-team-result" >
 <!--                        <li class="resultli bg-win font-text-black">W</li>-->
 <!--                        <li class="resultli bg-win font-text-black">W</li>-->
@@ -524,17 +524,13 @@
     streamer.addEventListener('click', () => {
         if(viewer.classList.contains('option')) {
             viewer.classList.remove('option');
-            streamer.classList.add('option');
-        }else{
-            viewer.classList.add('option');
+            streamer.classList.toggle('option');
         }
     })
     viewer.addEventListener('click', () => {
         if(streamer.classList.contains('option')) {
             streamer.classList.remove('option');
-            viewer.classList.add('option');
-        }else {
-            viewer.classList.remove('option');
+            viewer.classList.toggle('option');
         }
     })
 
@@ -626,13 +622,17 @@
 </script>
 <script type="module">
     import { registerObservers } from "/src/shared/observers.ts";
-    import { registerLeagueSelection, registureMatchSelection, registerTableSelection} from "/src/control/component/user-interactions.ts";
+    import { registerLeagueSelection, registureMatchSelection,
+        registerTableSelection, registureLineupSelection, registerWidgetMatchChange} from "/src/control/component/user-interactions.ts";
 
 
     registerObservers();
     registerLeagueSelection();
     registureMatchSelection();
     registerTableSelection()
+    registureLineupSelection()
+    registerWidgetMatchChange()
+
 
 </script>
 

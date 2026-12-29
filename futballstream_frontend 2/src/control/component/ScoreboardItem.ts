@@ -1,4 +1,5 @@
-import {GameResult, Match} from "../../shared/types.ts";
+import { GameResult, Match,} from "../../shared/types.ts";
+
 
 
 export function updateScoreBoardHomeTeamName(match: Match):void{
@@ -50,6 +51,8 @@ export function updateLastFiveMatchRecord(record: GameResult[], elementName: str
 
     const container = document.querySelector(elementName);
     if (!container) return;
+
+    container.replaceChildren()
     record.forEach(item => {
 
         const listItem = document.createElement("li");
@@ -96,4 +99,16 @@ function cssResultApplier(item:GameResult, listItem: HTMLElement ){
 
     }
 
+}
+
+export function updateLastFiveTeamCode(
+    code: string | null,
+    selector: string
+): void {
+
+    const element = document.querySelector(selector);
+
+    if (!element) return;
+
+    element.textContent = code ?? "";
 }

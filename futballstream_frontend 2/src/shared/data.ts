@@ -19,7 +19,10 @@ export function findMatchFixture(
 
     if (
         action.type !== "select-match" &&
-        action.type !== "table-selector"
+        action.type !== "table-selector" &&
+        action.type !== "select-lineup" &&
+        action.type !== "lineup-selected-home" &&
+        action.type !== "lineup-selected-away"
     ) return;
 
     return state.leagues

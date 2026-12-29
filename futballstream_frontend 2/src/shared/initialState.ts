@@ -1,12 +1,7 @@
-import type {
-    FutballStore,
-    League,
-    Match,
-    Team,
+import type { FutballStore,
+    League, Match, Team,
     MatchStatus,
-    GameResult
-} from "./types.ts";
-
+    GameResult, Lineup } from "./types.ts";
 import { data } from "./data.ts";
 
 
@@ -17,35 +12,37 @@ import { data } from "./data.ts";
 function createTeam(
     id: number, code: string, name: string, color: string,
     gamePlayed: number, goalDifference: number, pointAccumulated: number,
-    lastFiveGames: GameResult[]
+    lastFiveGames: GameResult[], teamFormation: string = "4-4-2"
 ): Team {
     return {
         teamInfo: { id, code, name, logoUrl: null, color },
         gamePlayed, goalDifference, pointAccumulated, lastFiveGames,
-        tablePosition: 0
+        tablePosition: 0,
+        teamFormation
     };
 }
 
 function createMatch(
     fixtureId: string, home: Team, away: Team,
-    homeScore: number, awayScore: number, minutes: string, status: MatchStatus
+    homeScore: number, awayScore: number, minutes: string, status: MatchStatus,
+    homeLineup: Lineup | null = null, awayLineup: Lineup | null = null
 ): Match {
     return {
         fixtureId, kickoffUtc: new Date().toISOString(),
         status, elapsed: Number(minutes), minutes, home, away,
         score: { home: homeScore, away: awayScore },
-        homeLineup: null, awayLineup: null, events: []
+        homeLineup, awayLineup, events: []
     };
 }
 
 // Teams appearing in today's fixtures.
-const arsenal = createTeam(1, "ARS", "Arsenal", "#D7263D", 17, 24, 40, ["W","W","D","W","W"]);
-const chelsea = createTeam(2, "CHE", "Chelsea", "#034694", 17, 15, 32, ["W","D","W","L","W"]);
-const liverpool = createTeam(3, "LIV", "Liverpool", "#C8102E", 17, 21, 38, ["W","W","W","D","L"]);
-const manCity = createTeam(4, "MCI", "Manchester City", "#6CABDD", 17, 19, 35, ["D","W","W","W","L"]);
-const manUnited = createTeam(5, "MUN", "Manchester United", "#DA291C", 17, 8, 29, ["L","W","D","W","W"]);
-const tottenham = createTeam(6, "TOT", "Tottenham Hotspur", "#FFFFFF", 17, 6, 26, ["W","L","W","D","L"]);
-const newcastle = createTeam(7, "NEW", "Newcastle United", "#CCCCCC", 17, 10, 30, ["W","W","L","D","W"]);
+const arsenal = createTeam(1, "ARS", "Arsenal", "#D7263D", 17, 24, 40, ["W","W","D","W","W"], "4-3-3");
+const chelsea = createTeam(2, "CHE", "Chelsea", "#034694", 17, 15, 32, ["W","D","W","L","W"], "4-2-3-1");
+const liverpool = createTeam(3, "LIV", "Liverpool", "#C8102E", 17, 21, 38, ["W","W","W","D","L"], "5-4-1");
+const manCity = createTeam(4, "MCI", "Manchester City", "#6CABDD", 17, 19, 35, ["D","W","W","W","L"], "4-4-2");
+const manUnited = createTeam(5, "MUN", "Manchester United", "#DA291C", 17, 8, 29, ["L","W","D","W","W"],  "3-4-2-1");
+const tottenham = createTeam(6, "TOT", "Tottenham Hotspur", "#FFFFFF", 17, 6, 26, ["W","L","W","D","L"], "3-5-2");
+const newcastle = createTeam(7, "NEW", "Newcastle United", "#CCCCCC", 17, 10, 30, ["W","W","L","D","W"], "4-1-2-1-2");
 const astonVilla = createTeam(8, "AVL", "Aston Villa", "#670E36", 17, 12, 31, ["D","W","W","W","L"]);
 const brighton = createTeam(9, "BHA", "Brighton", "#0057B8", 17, 4, 24, ["W","L","D","D","W"]);
 const everton = createTeam(10, "EVE", "Everton", "#003399", 17, -3, 20, ["L","D","W","L","W"]);
@@ -73,8 +70,45 @@ const psg = createTeam(31, "PSG", "Paris Saint-Germain", "#004170", 16, 30, 42, 
 const marseille = createTeam(32, "MAR", "Marseille", "#2FAEE0", 16, 15, 33, ["W","D","W","L","W"]);
 
 // Premier League
+// Mock starting XIs for fixture 1001. Row 1 is the goalkeeper.
+const arsenalLineup: Lineup = {
+    teamId: arsenal.teamInfo.id!,
+    formation: arsenal.teamFormation,
+    startXI: [
+        { number: 22, name: "Raya", position: "G", grid: "1:1" },
+        { number: 12, name: "Timber", position: "D", grid: "2:1" },
+        { number: 6, name: "Gabriel", position: "D", grid: "2:2" },
+        { number: 2, name: "Saliba", position: "D", grid: "2:3" },
+        { number: 4, name: "White", position: "D", grid: "2:4" },
+        { number: 41, name: "Rice", position: "M", grid: "3:1" },
+        { number: 5, name: "Partey", position: "M", grid: "3:2" },
+        { number: 8, name: "Ødegaard", position: "M", grid: "3:3" },
+        { number: 11, name: "Martinelli", position: "F", grid: "4:1" },
+        { number: 29, name: "Havertz", position: "F", grid: "4:2" },
+        { number: 7, name: "Saka", position: "F", grid: "4:3" },
+    ]
+};
+
+const chelseaLineup: Lineup = {
+    teamId: chelsea.teamInfo.id!,
+    formation: chelsea.teamFormation,
+    startXI: [
+        { number: 1, name: "Sánchez", position: "G", grid: "1:1" },
+        { number: 3, name: "Cucurella", position: "D", grid: "2:1" },
+        { number: 6, name: "Colwill", position: "D", grid: "2:2" },
+        { number: 29, name: "Fofana", position: "D", grid: "2:3" },
+        { number: 24, name: "James", position: "D", grid: "2:4" },
+        { number: 25, name: "Caicedo", position: "M", grid: "3:1" },
+        { number: 8, name: "Fernández", position: "M", grid: "3:2" },
+        { number: 19, name: "Sancho", position: "M", grid: "4:1" },
+        { number: 20, name: "Palmer", position: "M", grid: "4:2" },
+        { number: 7, name: "Neto", position: "M", grid: "4:3" },
+        { number: 15, name: "Jackson", position: "F", grid: "5:1" },
+    ]
+};
+
 const premierLeagueMatches: Match[] = [
-    createMatch("1001", arsenal, chelsea, 1, 0, "63", "2H"),
+    createMatch("1001", arsenal, chelsea, 1, 0, "63", "2H", arsenalLineup, chelseaLineup),
     createMatch("1002", liverpool, manCity, 1, 1, "38", "1H"),
     createMatch("1003", manUnited, tottenham, 2, 0, "75", "2H"),
     createMatch("1004", newcastle, astonVilla, 0, 1, "24", "1H"),
@@ -302,14 +336,7 @@ const leagues: League[] = data.map(league => {
     };
 });
 
-export const initialState: {
-    leagues: League[];
-    selectedLeagueId: null;
-    selectFixtureID: null
-    alert: null;
-    loading: boolean;
-    error: null
-} = {
+export const initialState: FutballStore = {
     leagues,
     selectedLeagueId: null,
     selectFixtureID: null,
@@ -317,4 +344,3 @@ export const initialState: {
     loading: false,
     error: null
 };
-

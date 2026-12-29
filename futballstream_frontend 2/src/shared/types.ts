@@ -46,7 +46,7 @@ export interface TeamInfo {
     code: string | null;
     name: string | null;
     logoUrl: string | null;
-    color: string | null;
+    color: string ;
 }
 
 export type GameResult = "W" | "L" | "D";
@@ -60,6 +60,7 @@ export interface Team {
     pointAccumulated: number;
     tablePosition: number;
     lastFiveGames: GameResult[];
+    teamFormation: string;
 }
 
 
@@ -233,7 +234,7 @@ export const emptyTeam = (): Team => ({
         code: null,
         name: null,
         logoUrl: null,
-        color: null
+        color: "",
     },
     // formation: '', // Moved to Lineup
     // scores: null,  // Moved to Match.score
@@ -241,7 +242,8 @@ export const emptyTeam = (): Team => ({
     gamePlayed: 0,
     goalDifference: 0,
     pointAccumulated: 0,
-    lastFiveGames: []
+    lastFiveGames: [],
+    teamFormation: "",
 });
 
 export type WidgetName =
@@ -295,9 +297,12 @@ export type SubscriptionType =
     | "match-selection"
     | "match-selected"
     | "table-selected"
+    | "open-match"
+    | "lineup-option"
     | "scoreboard"
     | "clock"
-    | "lineup"
+    | "lineup-home"
+    | "lineup-away"
     | "league-table"
     | "alert"
     | "score"
@@ -341,8 +346,30 @@ export type ClientAction =
 |{
     type: "set-selected-match";
     fixtureId: string;
-};
+}
+|{
+   type: "select-lineup"
+    fixtureId: string;
+}
+|
+{
+    type: "lineup-selected-away";
+    fixtureId: string;
+}
+|{
+        type: "lineup-selected-home";
+        fixtureId: string;
+}
+|{
+    type: "open-match-selection"
+}
+// | {
+//     type: "select-another-match";
+//     fixtureId: string;
+// }
 
+
+//type: "select-team-lineup"
 
 /**
  * Combines incoming backend messages and actions
